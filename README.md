@@ -88,3 +88,28 @@ spring:
   <artifactId>spring-boot-starter-data-mongodb</artifactId>
 </dependency>
 ```
+
+## Backend Authentication
+
+A Java Spring Boot backend is available under `backend/` with login, logout, and JWT protection.
+
+- Start MongoDB first with `docker compose up -d`
+- Then run the backend from `backend/`:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Default login credentials created on startup:
+
+- username: `admin`
+- password: `admin123`
+
+Auth endpoints:
+
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+
+Use `Authorization: Bearer <token>` for authenticated requests.
