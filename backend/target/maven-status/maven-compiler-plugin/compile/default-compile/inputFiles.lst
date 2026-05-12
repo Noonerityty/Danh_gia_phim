@@ -1,0 +1,14 @@
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\dto\LoginRequest.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\dto\AuthResponse.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\AuthApplication.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\JwtTokenProvider.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\UserPrincipal.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\repository\UserRepository.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\UserDetailsServiceImpl.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\config\SecurityConfig.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\JwtAuthenticationFilter.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\config\JwtProperties.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\controller\AuthController.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\util\UserDataInitializer.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\model\User.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\TokenBlacklistService.java

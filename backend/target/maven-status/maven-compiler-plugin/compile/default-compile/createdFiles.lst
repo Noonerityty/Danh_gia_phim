@@ -1,0 +1,17 @@
+com\movieapp\auth\dto\AuthResponse.class
+com\movieapp\auth\config\JwtProperties.class
+com\movieapp\auth\controller\AuthController$UserProfile.class
+com\movieapp\auth\config\SecurityConfig.class
+com\movieapp\auth\dto\LoginRequest.class
+com\movieapp\auth\security\JwtAuthenticationFilter.class
+com\movieapp\auth\controller\AuthController.class
+com\movieapp\auth\model\User.class
+com\movieapp\auth\model\User$Profile.class
+com\movieapp\auth\security\UserPrincipal.class
+com\movieapp\auth\repository\UserRepository.class
+com\movieapp\auth\model\User$Preferences.class
+com\movieapp\auth\util\UserDataInitializer.class
+com\movieapp\auth\AuthApplication.class
+com\movieapp\auth\security\JwtTokenProvider.class
+com\movieapp\auth\security\TokenBlacklistService.class
+com\movieapp\auth\security\UserDetailsServiceImpl.class
