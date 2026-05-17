@@ -113,3 +113,24 @@ Auth endpoints:
 - `GET /api/auth/me`
 
 Use `Authorization: Bearer <token>` for authenticated requests.
+
+## OMDb / IMDb-compatible movie integration
+
+The backend now includes an OMDb-based movie lookup layer at `/api/movies/omdb`.
+
+Example usage:
+
+- Fetch by IMDb ID:
+  - `GET http://localhost:8080/api/movies/omdb/tt0111161`
+- Search by title:
+  - `GET http://localhost:8080/api/movies/omdb/search?title=The%20Matrix`
+
+You must provide an OMDb API key via environment variable or `application.yml`:
+
+```yaml
+omdb:
+  api:
+    key: ${OMDB_API_KEY:}
+```
+
+Or set `OMDB_API_KEY` before running the backend.
