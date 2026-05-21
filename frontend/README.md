@@ -51,15 +51,7 @@ npm install
 # Chạy development server
 npm run dev
 
-# Build cho production
-npm run build
 
-# Preview production build
-npm run preview
-
-# Chạy linter
-npm run lint
-```
 
 ## Công nghệ sử dụng
 - **React 19** - UI library
