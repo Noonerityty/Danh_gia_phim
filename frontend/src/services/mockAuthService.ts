@@ -117,7 +117,7 @@ export const mockAuthService = {
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 300));
 
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     if (!token) {
       throw new Error('No token found');
     }

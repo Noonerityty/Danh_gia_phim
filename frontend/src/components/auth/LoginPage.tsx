@@ -173,38 +173,6 @@ export function LoginPage() {
           </button>
         </form>
 
-        {/* Divider */}
-        <div className="my-6 flex items-center gap-3">
-          <div className="flex-1 h-px bg-gradient-to-r from-slate-700 to-transparent"></div>
-          <span className="text-slate-400 text-sm">Hoặc</span>
-          <div className="flex-1 h-px bg-gradient-to-l from-slate-700 to-transparent"></div>
-        </div>
-
-        {/* Social Login */}
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            className="py-2.5 px-4 bg-slate-700/50 border border-slate-600 hover:border-slate-500 text-white rounded-lg transition-all flex items-center justify-center gap-2 hover:bg-slate-700/70"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M19.6 10.23c0-.82-.15-1.42-.4-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z" />
-              <path d="M13.46 15.13c-.83.63-1.9 1.08-3.46 1.08-2.64 0-4.88-1.74-5.68-4.15H1.07v2.52C2.72 19.15 6.17 21 10 21c2.7 0 4.96-.89 6.62-2.64l-3.16-2.44z" />
-              <path d="M10 3.88c1.88 0 3.13.72 3.86 1.32l2.83-2.8C14.96 1.33 12.7 0 10 0 6.17 0 2.72 1.85 1.07 4.72v2.52h5.26c.8-2.41 3.04-4.15 5.68-4.15z" />
-              <path d="M10 10c-1.46 0-2.48.6-3.12 1.44l-2.96-2.96c1.62-1.56 3.87-2.53 6.08-2.53 3.71 0 6.87 1.54 8.62 4.35l-3.16 2.45c-.82-1.05-2.04-1.75-3.46-1.75z" />
-            </svg>
-            Google
-          </button>
-          <button
-            type="button"
-            className="py-2.5 px-4 bg-slate-700/50 border border-slate-600 hover:border-slate-500 text-white rounded-lg transition-all flex items-center justify-center gap-2 hover:bg-slate-700/70"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.343-3.369-1.343-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.544 2.914 1.186.092-.923.35-1.545.636-1.9-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.024A9.578 9.578 0 0110 4.844c.85.004 1.705.114 2.504.336 1.909-1.293 2.747-1.024 2.747-1.024.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.413 20 10c0-5.523-4.477-10-10-10z" />
-            </svg>
-            GitHub
-          </button>
-        </div>
-
         {/* Register Link */}
         <p className="mt-8 text-center text-slate-400">
           Chưa có tài khoản?{' '}

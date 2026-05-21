@@ -13,7 +13,7 @@ export const authService = {
 
   // Đăng xuất
   logout: () => {
-    localStorage.removeItem('token');
+    sessionStorage.removeItem('token');
     return Promise.resolve();
   },
 

@@ -24,7 +24,7 @@ function RootRoute() {
     return <div className="p-8">Loading...</div>;
   }
 
-  return isAuthenticated ? <Navigate to={ROUTES.HOME} /> : <Navigate to={ROUTES.LOGIN} />;
+  return isAuthenticated ? <Navigate to={ROUTES.HOME} /> : <LoginPage />;
 }
 
 function AppRoutes() {

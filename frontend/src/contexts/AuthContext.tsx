@@ -20,13 +20,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Check user khi load app
   useEffect(() => {
     const initAuth = async () => {
-      const token = localStorage.getItem('token');
+      const token = sessionStorage.getItem('token');
       if (token) {
         try {
           const response = await authService.getCurrentUser();
           setUser(response.data);
-        } catch {
-          localStorage.removeItem('token');
+        } catch (error) {
+          console.error('Failed to get current user:', error);
+          sessionStorage.removeItem('token');
           setUser(null);
         }
       }
@@ -38,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string) => {
     const response = await authService.login({ email, password });
-    localStorage.setItem('token', response.data.token);
+    sessionStorage.setItem('token', response.data.token);
     setUser(response.data.user);
   };
 
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
+    sessionStorage.removeItem('token');
     authService.logout();
     setUser(null);
   };
