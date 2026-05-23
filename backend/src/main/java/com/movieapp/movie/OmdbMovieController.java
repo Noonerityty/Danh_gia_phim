@@ -29,9 +29,19 @@ public class OmdbMovieController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<OmdbSearchResponse> searchMovies(
-            @RequestParam("title") String title,
+    public ResponseEntity<?> searchMovies(
+            @RequestParam(value = "title", required = false) String title,
+            @RequestParam(value = "tt", required = false) String imdbId,
             @RequestParam(value = "page", required = false, defaultValue = "1") Integer page) {
+        if (imdbId != null && !imdbId.isBlank()) {
+            OmdbMovieDto movie = omdbMovieService.getMovieByImdbId(imdbId);
+            return ResponseEntity.ok(movie);
+        }
+
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Either title or tt must be provided.");
+        }
+
         OmdbSearchResponse results = omdbMovieService.searchMovies(title, page);
         return ResponseEntity.ok(results);
     }

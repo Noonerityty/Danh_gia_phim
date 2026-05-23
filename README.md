@@ -124,6 +124,8 @@ Example usage:
   - `GET http://localhost:8080/api/movies/omdb/tt0111161`
 - Search by title:
   - `GET http://localhost:8080/api/movies/omdb/search?title=The%20Matrix`
+- Fetch by IMDb ID via query param:
+  - `GET http://localhost:8080/api/movies/omdb/search?tt=tt3766394`
 
 You must provide an OMDb API key via environment variable or `application.yml`:
 
