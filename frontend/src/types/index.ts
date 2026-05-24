@@ -1,5 +1,33 @@
-export type * from './movie';
-export type * from './review';
-export type * from './user';
-export type * from './auth';
-export type * from './rating';
+// Re-export all types from submodules
+export type {
+  OmdbMovie,
+  OmdbRating,
+  OmdbSearchResponse,
+  OmdbSearchItem,
+  OmdbRecommendation,
+  Movie,
+  Genre,
+  MovieFilters,
+} from './movie';
+
+export type {
+  Review,
+  ReviewResponse,
+} from './review';
+
+export type {
+  User,
+  UserProfile,
+} from './user';
+
+export type {
+  AuthUser,
+  LoginRequest,
+  RegisterRequest,
+  AuthResponse,
+} from './auth';
+
+export type {
+  Rating,
+  RatingResponse,
+} from './rating';
