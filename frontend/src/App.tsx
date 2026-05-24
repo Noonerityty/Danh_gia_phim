@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
+import { MovieSearchPage, MovieDetailPage } from '@/pages';
 
 // Placeholder pages - sẽ tạo sau
 const HomePage = () => <div className="p-8">Home Page</div>;
@@ -33,11 +34,29 @@ function AppRoutes() {
       <Route path="/" element={<RootRoute />} />
       <Route path={ROUTES.HOME} element={
         <ProtectedRoute>
-          <HomePage />
+          <MovieSearchPage />
         </ProtectedRoute>
       } />
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
       <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+      
+      {/* Movie Routes */}
+      <Route
+        path={ROUTES.SEARCH}
+        element={
+          <ProtectedRoute>
+            <MovieSearchPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/movie/:id"
+        element={
+          <ProtectedRoute>
+            <MovieDetailPage />
+          </ProtectedRoute>
+        }
+      />
       
       {/* Protected routes */}
       <Route
