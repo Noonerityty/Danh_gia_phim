@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.movieapp.movie.dto.OmdbMovieDto;
+import com.movieapp.movie.dto.OmdbRecommendationsResponse;
 import com.movieapp.movie.dto.OmdbSearchResponse;
 
 @RestController
@@ -44,6 +45,14 @@ public class OmdbMovieController {
 
         OmdbSearchResponse results = omdbMovieService.searchMovies(title, page);
         return ResponseEntity.ok(results);
+    }
+
+    @GetMapping("/{imdbId}/recommendations")
+    public ResponseEntity<OmdbRecommendationsResponse> getRecommendations(
+            @PathVariable String imdbId,
+            @RequestParam(value = "limit", required = false, defaultValue = "5") Integer limit) {
+        OmdbRecommendationsResponse response = omdbMovieService.getRecommendationsByImdbId(imdbId, limit);
+        return ResponseEntity.ok(response);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

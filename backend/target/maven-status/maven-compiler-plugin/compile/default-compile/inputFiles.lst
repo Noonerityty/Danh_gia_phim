@@ -5,6 +5,7 @@ C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\movie\dto\OmdbMovieDto.java
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\UserPrincipal.java
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\repository\UserRepository.java
+C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\movie\dto\OmdbRecommendationsResponse.java
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\security\UserDetailsServiceImpl.java
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\movie\dto\OmdbSearchResponse.java
 C:\Users\Ryder\Documents\GitHub\Danh_gia_phim\backend\src\main\java\com\movieapp\auth\config\SecurityConfig.java
