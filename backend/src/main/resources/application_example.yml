@@ -1,0 +1,16 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://admin:admin123@localhost:27017/movieapp?authSource=admin}
+
+server:
+  port: 8080
+
+jwt:
+  secret: change-this-secret-to-a-strong-value
+  expiration-ms: 3600000
+
+omdb:
+  api:
+    url: http://www.omdbapi.com/
+    key: API KEY HERE

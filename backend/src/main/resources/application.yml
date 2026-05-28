@@ -13,4 +13,4 @@ jwt:
 omdb:
   api:
     url: http://www.omdbapi.com/
-    key: ed350bd0
+    key: API KEY HERE
