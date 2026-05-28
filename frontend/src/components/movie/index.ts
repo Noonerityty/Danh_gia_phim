@@ -4,3 +4,6 @@ export { SearchBar } from './SearchBar';
 export { MovieRating } from './MovieRating';
 export { MovieDetailCard } from './MovieDetailCard';
 export { RecommendationsSection } from './RecommendationsSection';
+export { HeroBanner } from './HeroBanner';
+export { TrendingMoviesCarousel } from './TrendingMoviesCarousel';
+export { PopularMoviesSection } from './PopularMoviesSection';

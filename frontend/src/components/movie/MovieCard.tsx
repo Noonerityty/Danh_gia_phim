@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import type { OmdbSearchItem } from '@/types/movie';
 
 interface MovieCardProps {
@@ -7,6 +8,8 @@ interface MovieCardProps {
 }
 
 export const MovieCard = ({ movie, className = '' }: MovieCardProps) => {
+  const [imageError, setImageError] = useState(false);
+
   return (
     <Link
       to={`/movie/${movie.imdbID}`}
@@ -14,15 +17,19 @@ export const MovieCard = ({ movie, className = '' }: MovieCardProps) => {
     >
       {/* Poster */}
       <div className="relative w-full h-64 bg-blue-950 overflow-hidden">
-        {movie.Poster && movie.Poster !== 'N/A' ? (
+        {movie.Poster && movie.Poster !== 'N/A' && !imageError ? (
           <img
             src={movie.Poster}
             alt={movie.Title}
+            onError={() => setImageError(true)}
             className="w-full h-full object-cover group-hover:opacity-80 transition-opacity"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-gray-500 text-sm">No Poster</span>
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900 to-slate-900">
+            <div className="text-center">
+              <span className="text-gray-400 text-sm">📽️</span>
+              <p className="text-gray-500 text-xs mt-2">No Poster</p>
+            </div>
           </div>
         )}
 
