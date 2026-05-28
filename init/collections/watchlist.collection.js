@@ -6,8 +6,6 @@ db.createCollection("watchlist", {
       properties: {
         userId:     { bsonType: "objectId" },
         movieId:    { bsonType: "objectId" },
-        movieTitle: { bsonType: "string" },
-        posterUrl:  { bsonType: "string" },
         addedAt:    { bsonType: "date" }
       }
     }

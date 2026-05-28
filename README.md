@@ -114,6 +114,27 @@ Auth endpoints:
 
 Use `Authorization: Bearer <token>` for authenticated requests.
 
+## Backend Configuration
+
+Before running the backend, you must create the `application.yml` configuration file:
+
+1. Copy the example configuration:
+   ```bash
+   cd backend/src/main/resources
+   cp application_example.yml application.yml
+   ```
+
+2. Edit `application.yml` and add your OMDb API key:
+   ```yaml
+   omdb:
+     api:
+       key: YOUR_OMDB_API_KEY_HERE
+   ```
+
+3. (Optional) Update other configuration values like MongoDB URI or JWT secret if needed.
+
+**⚠️ Important:** `application.yml` contains sensitive credentials and should NOT be committed to version control. It is already listed in `.gitignore`.
+
 ## OMDb / IMDb-compatible movie integration
 
 The backend now includes an OMDb-based movie lookup layer at `/api/movies/omdb`.
