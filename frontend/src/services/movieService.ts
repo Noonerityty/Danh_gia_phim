@@ -1,5 +1,5 @@
 import api from './api';
-import { getMockMovieDetails, searchMockMovies } from '@/data/mockMovies';
+import { getMockMovieDetails } from '@/data/mockMovies';
 import type { Movie, MovieFilters, OmdbMovie, OmdbSearchResponse } from '@/types';
 
 export const movieService = {
@@ -33,7 +33,7 @@ export const movieService = {
     api.get<Movie[]>('/users/watchlist'),
 
   // ========== OMDB API Integration ==========
-  // Tìm kiếm phim trên OMDB - với fallback to mock data
+  // Tìm kiếm phim trên OMDB
   searchOmdb: async (title: string, page: number = 1) => {
     try {
       const response = await api.get<OmdbSearchResponse>('/movies/omdb/search', {
@@ -44,26 +44,8 @@ export const movieService = {
       });
       return response.data;
     } catch (error) {
-      console.warn('Error searching movies from API, using mock data:', error);
-      
-      // Fallback to mock data
-      const mockResults = searchMockMovies(title);
-      if (mockResults.length > 0) {
-        console.log('Using mock data for search:', title);
-        return {
-          Search: mockResults,
-          totalResults: mockResults.length.toString(),
-          Response: 'True',
-        };
-      }
-      
-      // If no results found in mock data
-      return {
-        Search: [],
-        totalResults: '0',
-        Response: 'False',
-        Error: 'No results found',
-      };
+      console.error('Error searching movies from API:', error);
+      throw error;
     }
   },
 
