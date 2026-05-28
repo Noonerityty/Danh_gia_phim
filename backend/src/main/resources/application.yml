@@ -9,3 +9,8 @@ server:
 jwt:
   secret: change-this-secret-to-a-strong-value
   expiration-ms: 3600000
+
+omdb:
+  api:
+    url: http://www.omdbapi.com/
+    key: ed350bd0
