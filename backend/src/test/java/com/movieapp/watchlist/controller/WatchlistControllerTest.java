@@ -1,15 +1,18 @@
 package com.movieapp.watchlist.controller;
 
 import static org.hamcrest.Matchers.hasSize;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -25,6 +28,10 @@ import com.movieapp.watchlist.repository.WatchlistRepository;
 
 @SpringBootTest(classes = AuthApplication.class)
 @AutoConfigureMockMvc
+@TestPropertySource(properties = {
+    "spring.data.mongodb.database=movieapp_test",
+    "spring.data.mongodb.uri=mongodb://admin:admin123@localhost:27017/movieapp_test?authSource=admin"
+})
 public class WatchlistControllerTest {
 
     @Autowired
@@ -35,6 +42,9 @@ public class WatchlistControllerTest {
 
     @Autowired
     private WatchlistRepository watchlistRepository;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
 
     private UserPrincipal testPrincipal;
     private String testUserId = "507f1f77bcf86cd799439011";
@@ -48,6 +58,12 @@ public class WatchlistControllerTest {
         testPrincipal = new UserPrincipal(testUserId, "testuser", "password", "USER", true);
         userObjectId = new org.bson.types.ObjectId(testUserId);
         movieObjectId = new org.bson.types.ObjectId(testMovieId);
+    }
+
+    @AfterEach
+    public void tearDown() {
+        watchlistRepository.deleteAll();
+        mongoTemplate.getDb().drop();
     }
 
     @Test
