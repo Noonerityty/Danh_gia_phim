@@ -4,13 +4,23 @@ import { ArrowLeft } from 'lucide-react';
 import { movieService } from '@/services/movieService';
 import type { OmdbMovie } from '@/types/movie';
 import { MovieDetailCard, MovieRating, RecommendationsSection } from '@/components/movie';
+import { ReviewSection } from '@/components/review';
+import { useAuth } from '@/contexts/AuthContext';
 
 export const MovieDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const [movie, setMovie] = useState<OmdbMovie | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const handleScrollToReviews = () => {
+    const reviewsSection = document.getElementById('reviews-section');
+    if (reviewsSection) {
+      reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const fetchMovieDetails = async () => {
@@ -105,7 +115,10 @@ export const MovieDetailPage = () => {
                   <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-lg transition-colors">
                     + Add to Watchlist
                   </button>
-                  <button className="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition-colors">
+                  <button
+                    onClick={handleScrollToReviews}
+                    className="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition-colors"
+                  >
                     ⭐ Rate This Movie
                   </button>
                 </div>
@@ -131,6 +144,15 @@ export const MovieDetailPage = () => {
           {id && <RecommendationsSection imdbId={id} limit={6} />}
         </div>
       </div>
+
+      {/* Reviews Section */}
+      {id && (
+        <ReviewSection
+          movieId={id}
+          currentUserId={user?.id}
+          isAuthenticated={isAuthenticated}
+        />
+      )}
     </div>
   );
 };

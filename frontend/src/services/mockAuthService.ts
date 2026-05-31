@@ -4,12 +4,18 @@ import type { AuthResponse, LoginRequest, RegisterRequest } from '@/types';
 const mockUsers = [
   {
     id: '1',
+    username: 'Test User',
+    email: 'test@example.com',
+    password: 'password123',
+  },
+  {
+    id: '2',
     username: 'John Doe',
     email: 'john@example.com',
     password: 'password123',
   },
   {
-    id: '2',
+    id: '3',
     username: 'Jane Smith',
     email: 'jane@example.com',
     password: 'password123',

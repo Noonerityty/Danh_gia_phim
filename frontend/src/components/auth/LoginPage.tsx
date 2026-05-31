@@ -191,7 +191,7 @@ export function LoginPage() {
           </p>
           <div className="space-y-1 text-xs text-slate-300">
             <p>
-              <span className="text-slate-400">Email:</span> john@example.com
+              <span className="text-slate-400">Email:</span> test@example.com
             </p>
             <p>
               <span className="text-slate-400">Mật khẩu:</span> password123

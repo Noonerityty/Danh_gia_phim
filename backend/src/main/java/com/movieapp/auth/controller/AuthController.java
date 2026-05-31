@@ -71,7 +71,7 @@ public class AuthController {
         String jwt = tokenProvider.generateToken(authentication);
         long expiresAt = tokenProvider.getExpiryFromToken(jwt);
 
-        return ResponseEntity.ok(new AuthResponse(jwt, expiresAt, user.getUsername(), user.getRole()));
+        return ResponseEntity.ok(new AuthResponse(jwt, expiresAt, user.getId(), user.getUsername(), user.getEmail(), user.getRole()));
     }
 
     @PostMapping("/logout")

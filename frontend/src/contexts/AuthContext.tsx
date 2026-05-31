@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = async (username: string, email: string, password: string) => {
     const response = await authService.register({ username, email, password, confirmPassword: password });
-    localStorage.setItem('token', response.data.token);
+    sessionStorage.setItem('token', response.data.token);
     setUser(response.data.user);
   };
 
