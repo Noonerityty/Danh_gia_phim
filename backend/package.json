@@ -1,0 +1,20 @@
+{
+  "name": "auth-backend",
+  "version": "0.0.1-SNAPSHOT",
+  "description": "Spring Boot authentication backend for MovieApp",
+  "scripts": {
+    "dev": "mvn clean spring-boot:run",
+    "build": "mvn clean package",
+    "test": "mvn test",
+    "start": "mvn spring-boot:run",
+    "install-deps": "mvn clean install"
+  },
+  "keywords": [
+    "spring-boot",
+    "java",
+    "authentication",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT"
+}
