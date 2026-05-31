@@ -1,0 +1,107 @@
+# Favorites API - Postman Testing
+
+## Setup
+
+### 1. Prerequisites
+- Backend running on http://localhost:8080
+- MongoDB running (via docker-compose)
+- Test user created automatically at startup:
+  - **Username:** `admin`
+  - **Email:** `admin@movieapp.local`
+  - **Password:** `admin123`
+  - **Role:** `ADMIN`
+
+### 2. Create Environment
+Create a Postman environment with these variables:
+
+| Variable | Value |
+|----------|-------|
+| `base_url` | http://localhost:8080 |
+| `auth_token` | (empty - auto-filled) |
+| `movie_id_1` | 507f1f77bcf86cd799439012 |
+| `movie_id_2` | 507f1f77bcf86cd799439013 |
+| `username` | admin |
+| `password` | admin123 |
+
+### 3. Get Auth Token
+- **Method:** POST
+- **URL:** `{{base_url}}/api/auth/login`
+- **Body:**
+```json
+{
+    "usernameOrEmail": "{{username}}",
+    "password": "{{password}}"
+}
+```
+- **Tests Tab - Save Token:**
+```javascript
+if (pm.response.code === 200) {
+    var jsonData = pm.response.json();
+    pm.environment.set("auth_token", jsonData.token);
+}
+```
+
+---
+
+## Endpoints
+
+### 1. Add Movie to Favorites
+- **Method:** POST
+- **URL:** `{{base_url}}/api/favorites`
+- **Headers:** Authorization: `Bearer {{auth_token}}`, Content-Type: `application/json`
+- **Body:**
+```json
+{
+    "movieId": "{{movie_id_1}}"
+}
+```
+- **Expect:** 201 Created, empty body
+
+### 2. Remove Movie from Favorites
+- **Method:** DELETE
+- **URL:** `{{base_url}}/api/favorites/{{movie_id_1}}`
+- **Headers:** Authorization: `Bearer {{auth_token}}`
+- **Expect:** 200 OK, empty body
+
+### 3. Get Favorites
+- **Method:** GET
+- **URL:** `{{base_url}}/api/favorites`
+- **Headers:** Authorization: `Bearer {{auth_token}}`
+- **Expect:** 200 OK, array of items with id, movieId, movieTitle, posterUrl, addedAt
+
+### 4. Check Movie in Favorites
+- **Method:** GET
+- **URL:** `{{base_url}}/api/favorites/{{movie_id_1}}`
+- **Headers:** Authorization: `Bearer {{auth_token}}`
+- **Expect:** 200 OK, body is `true` or `false`
+
+---
+
+## Test Scenarios
+
+**Basic Flow:**
+1. Login → Get token
+2. Add movie #1 → Expect 201
+3. Check movie #1 → Expect true
+4. Get favorites → Expect array with 1 item
+5. Remove movie #1 → Expect 200
+6. Check movie #1 → Expect false
+
+**Multiple Movies:**
+1. Login → Get token
+2. Add movie #1 → Expect 201
+3. Add movie #2 → Expect 201
+4. Get favorites → Expect array with 2 items
+5. Remove movie #1 → Expect 200
+6. Get favorites → Expect array with 1 item
+
+**Duplicate Prevention:**
+1. Login → Get token
+2. Add movie #1 → Expect 201
+3. Add movie #1 again → Expect 201 (no error, but only 1 record in favorites)
+4. Get favorites → Expect array with 1 item (duplicate prevented)
+
+**Edge Cases:**
+1. Remove non-existent movie → Expect 200 OK (no error)
+2. Check non-existent movie → Expect false
+3. Get favorites when empty → Expect empty array (200 OK)
