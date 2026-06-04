@@ -10,7 +10,7 @@ import com.movieapp.watchlist.model.Watchlist;
 
 public interface WatchlistRepository extends MongoRepository<Watchlist, String> {
     List<Watchlist> findByUserId(ObjectId userId);
-    Optional<Watchlist> findByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
-    void deleteByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
-    long countByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
+    Optional<Watchlist> findByUserIdAndImdbId(ObjectId userId, String imdbId);
+    void deleteByUserIdAndImdbId(ObjectId userId, String imdbId);
+    long countByUserIdAndImdbId(ObjectId userId, String imdbId);
 }

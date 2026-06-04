@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
-import { MovieSearchPage, MovieDetailPage } from '@/pages';
+import { MovieSearchPage, MovieDetailPage, WatchlistPage } from '@/pages';
 
 // Placeholder pages - sẽ tạo sau
 const HomePage = () => <div className="p-8">Home Page</div>;
@@ -71,7 +71,7 @@ function AppRoutes() {
         path={ROUTES.WATCHLIST}
         element={
           <ProtectedRoute>
-            <div className="p-8">Watchlist Page</div>
+            <WatchlistPage />
           </ProtectedRoute>
         }
       />

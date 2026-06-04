@@ -11,21 +11,21 @@ public class Watchlist {
     @Id
     private String id;
     private ObjectId userId;
-    private ObjectId movieId;
+    private String imdbId;  // OMDB movie ID (e.g., "tt0318155")
     private Instant addedAt;
 
     public Watchlist() {
     }
 
-    public Watchlist(ObjectId userId, ObjectId movieId) {
+    public Watchlist(ObjectId userId, String imdbId) {
         this.userId = userId;
-        this.movieId = movieId;
+        this.imdbId = imdbId;
         this.addedAt = Instant.now();
     }
 
-    public Watchlist(String userId, String movieId) {
+    public Watchlist(String userId, String imdbId) {
         this.userId = new ObjectId(userId);
-        this.movieId = new ObjectId(movieId);
+        this.imdbId = imdbId;
         this.addedAt = Instant.now();
     }
 
@@ -45,12 +45,12 @@ public class Watchlist {
         this.userId = userId;
     }
 
-    public ObjectId getMovieId() {
-        return movieId;
+    public String getImdbId() {
+        return imdbId;
     }
 
-    public void setMovieId(ObjectId movieId) {
-        this.movieId = movieId;
+    public void setImdbId(String imdbId) {
+        this.imdbId = imdbId;
     }
 
     public Instant getAddedAt() {

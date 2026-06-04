@@ -1,24 +1,50 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { Header } from '@/components/common';
 import { movieService } from '@/services/movieService';
 import type { OmdbMovie } from '@/types/movie';
 import { MovieDetailCard, MovieRating, RecommendationsSection } from '@/components/movie';
 import { ReviewSection } from '@/components/review';
+import { WatchlistButton } from '@/components/watchlist';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import { useAuth } from '@/contexts/AuthContext';
 
 export const MovieDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist: checkIsInWatchlist } = useWatchlist();
   const [movie, setMovie] = useState<OmdbMovie | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isInWatchlist, setIsInWatchlist] = useState(false);
+  const [isCheckingWatchlist, setIsCheckingWatchlist] = useState(false);
 
   const handleScrollToReviews = () => {
     const reviewsSection = document.getElementById('reviews-section');
     if (reviewsSection) {
       reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleAddToWatchlist = async (imdbId: string) => {
+    try {
+      await addToWatchlist(imdbId);
+      setIsInWatchlist(true);
+    } catch (err) {
+      console.error('Failed to add to watchlist:', err);
+      setError('Failed to add to watchlist');
+    }
+  };
+
+  const handleRemoveFromWatchlist = async (imdbId: string) => {
+    try {
+      await removeFromWatchlist(imdbId);
+      setIsInWatchlist(false);
+    } catch (err) {
+      console.error('Failed to remove from watchlist:', err);
+      setError('Failed to remove from watchlist');
     }
   };
 
@@ -31,6 +57,17 @@ export const MovieDetailPage = () => {
         setError(null);
         const data = await movieService.getOmdbMovieByImdbId(id);
         setMovie(data);
+
+        // Check if movie is in watchlist
+        if (isAuthenticated) {
+          setIsCheckingWatchlist(true);
+          try {
+            const inWatchlist = await checkIsInWatchlist(id);
+            setIsInWatchlist(inWatchlist);
+          } finally {
+            setIsCheckingWatchlist(false);
+          }
+        }
       } catch (err) {
         console.error('Error fetching movie:', err);
         setError(err instanceof Error ? err.message : 'Failed to load movie details');
@@ -40,7 +77,7 @@ export const MovieDetailPage = () => {
     };
 
     fetchMovieDetails();
-  }, [id]);
+  }, [id, isAuthenticated, checkIsInWatchlist]);
 
   if (isLoading) {
     return (
@@ -58,7 +95,10 @@ export const MovieDetailPage = () => {
   if (error || !movie) {
     return (
       <div className="min-h-screen bg-black">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Header */}
+        <Header />
+        
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-24">
           <button
             onClick={() => navigate(-1)}
             className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400 mb-8"
@@ -77,8 +117,11 @@ export const MovieDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-black">
+      {/* Header */}
+      <Header />
+      
       {/* Hero Section with Poster */}
-      <div className="relative">
+      <div className="relative pt-16">
         {/* Background */}
         <div className="absolute inset-0 bg-gradient-to-b from-gray-900 to-black opacity-70" />
 
@@ -112,9 +155,17 @@ export const MovieDetailPage = () => {
 
                 {/* Actions */}
                 <div className="mt-6 space-y-3">
-                  <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-lg transition-colors">
-                    + Add to Watchlist
-                  </button>
+                  {id && (
+                    <WatchlistButton
+                      imdbId={id}
+                      isInWatchlist={isInWatchlist}
+                      onAdd={handleAddToWatchlist}
+                      onRemove={handleRemoveFromWatchlist}
+                      disabled={isCheckingWatchlist}
+                      size="lg"
+                      className="w-full"
+                    />
+                  )}
                   <button
                     onClick={handleScrollToReviews}
                     className="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition-colors"

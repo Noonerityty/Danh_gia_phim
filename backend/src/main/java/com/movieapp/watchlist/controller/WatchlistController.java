@@ -38,14 +38,14 @@ public class WatchlistController {
     @PostMapping
     public ResponseEntity<Void> addToWatchlist(@Valid @RequestBody AddToWatchlistRequest request) {
         String userId = getCurrentUserId();
-        watchlistService.addToWatchlist(userId, request.getMovieId());
+        watchlistService.addToWatchlist(userId, request.getImdbId());
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @DeleteMapping("/{movieId}")
-    public ResponseEntity<Void> removeFromWatchlist(@PathVariable String movieId) {
+    @DeleteMapping("/{imdbId}")
+    public ResponseEntity<Void> removeFromWatchlist(@PathVariable String imdbId) {
         String userId = getCurrentUserId();
-        watchlistService.removeFromWatchlist(userId, movieId);
+        watchlistService.removeFromWatchlist(userId, imdbId);
         return ResponseEntity.ok().build();
     }
 
@@ -56,10 +56,10 @@ public class WatchlistController {
         return ResponseEntity.ok(watchlist);
     }
 
-    @GetMapping("/{movieId}")
-    public ResponseEntity<IsInWatchlistResponse> isInWatchlist(@PathVariable String movieId) {
+    @GetMapping("/{imdbId}")
+    public ResponseEntity<IsInWatchlistResponse> isInWatchlist(@PathVariable String imdbId) {
         String userId = getCurrentUserId();
-        boolean isInWatchlist = watchlistService.isInWatchlist(userId, movieId);
+        boolean isInWatchlist = watchlistService.isInWatchlist(userId, imdbId);
         return ResponseEntity.ok(new IsInWatchlistResponse(isInWatchlist));
     }
 }

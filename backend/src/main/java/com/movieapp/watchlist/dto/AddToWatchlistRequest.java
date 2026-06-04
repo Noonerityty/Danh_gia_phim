@@ -1,20 +1,20 @@
 package com.movieapp.watchlist.dto;
 
 public class AddToWatchlistRequest {
-    private String movieId;
+    private String imdbId;  // OMDB movie ID
 
     public AddToWatchlistRequest() {
     }
 
-    public AddToWatchlistRequest(String movieId) {
-        this.movieId = movieId;
+    public AddToWatchlistRequest(String imdbId) {
+        this.imdbId = imdbId;
     }
 
-    public String getMovieId() {
-        return movieId;
+    public String getImdbId() {
+        return imdbId;
     }
 
-    public void setMovieId(String movieId) {
-        this.movieId = movieId;
+    public void setImdbId(String imdbId) {
+        this.imdbId = imdbId;
     }
 }

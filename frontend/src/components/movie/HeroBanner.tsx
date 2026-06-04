@@ -10,7 +10,7 @@ export const HeroBanner = ({ movie, isLoading = false }: HeroBannerProps) => {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <div className="relative w-full h-[500px] bg-gradient-to-b from-blue-900 to-slate-900 overflow-hidden group">
+    <div className="relative w-full h-[500px] bg-gradient-to-b from-blue-900 to-slate-900 overflow-hidden group pt-16">
       {/* Background Poster - Subtle */}
       <div className="absolute inset-0">
         {movie?.Poster && movie.Poster !== 'N/A' && !imageError ? (
