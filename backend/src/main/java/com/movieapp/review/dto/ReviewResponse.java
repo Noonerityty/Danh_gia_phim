@@ -36,4 +36,13 @@ public class ReviewResponse {
     public int getRating() { return rating; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+
+    public void setId(String id) { this.id = id; }
+    public void setImdbId(String imdbId) { this.imdbId = imdbId; }
+    public void setUserId(String userId) { this.userId = userId; }
+    public void setUsername(String username) { this.username = username; }
+    public void setContent(String content) { this.content = content; }
+    public void setRating(int rating) { this.rating = rating; }
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

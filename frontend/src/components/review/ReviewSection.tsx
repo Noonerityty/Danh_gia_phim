@@ -4,7 +4,6 @@ import { MessageSquare } from 'lucide-react';
 import { ReviewForm } from './ReviewForm';
 import { ReviewList } from './ReviewList';
 import { reviewService } from '@/services/reviewService';
-import { getMockReviewsByMovieId, addMockReview } from '@/data/mockReviews';
 import type { Review, CreateReviewRequest } from '@/types';
 
 interface ReviewSectionProps {
@@ -37,14 +36,14 @@ export const ReviewSection = ({
     try {
       setIsLoading(true);
       const response = await reviewService.getByMovieId(movieId, currentPage);
-      setReviews(response.data.data);
-      setTotalReviews(response.data.total);
+      const data = response.data?.data || [];
+      const total = response.data?.total || 0;
+      setReviews(data);
+      setTotalReviews(total);
     } catch (err) {
-      console.warn('Backend review API not available, using mock data:', err);
-      // Fallback to mock data
-      const mockData = getMockReviewsByMovieId(movieId, currentPage);
-      setReviews(mockData.data);
-      setTotalReviews(mockData.total);
+      console.error('Failed to fetch reviews:', err);
+      setReviews([]);
+      setTotalReviews(0);
     } finally {
       setIsLoading(false);
     }
@@ -53,81 +52,35 @@ export const ReviewSection = ({
   const handleSubmitReview = async (data: CreateReviewRequest) => {
     try {
       setIsSubmitting(true);
+      let createdReview: Review | null = null;
+      
       if (editingReview) {
-        try {
-          await reviewService.update(editingReview.id, data);
-        } catch (err) {
-          console.warn('Backend review update not available, using mock data');
-          // Mock update: just use mock data
-        }
+        await reviewService.update(editingReview.id, data);
       } else {
-        try {
-          await reviewService.create(data);
-        } catch (err) {
-          console.warn('Backend review creation not available, using mock data');
-          // Use mock data: add review to mock store
-          if (currentUserId) {
-            addMockReview(movieId, {
-              ...data,
-              userId: currentUserId,
-              user: {
-                id: currentUserId,
-                username: 'You',
-                avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUserId}`,
-              },
-              likes: 0,
-              dislikes: 0,
-            });
-          }
-        }
+        const response = await reviewService.create(data);
+        createdReview = response.data;
       }
+      
       setEditingReview(null);
       setCurrentPage(1);
+      
+      // Optimistic update - add newly created review to UI immediately
+      if (createdReview && !editingReview) {
+        setReviews(prev => [createdReview, ...prev]);
+        setTotalReviews(prev => prev + 1);
+      }
+      
+      // Then refetch to confirm from backend
       await fetchReviews();
+    } catch (err) {
+      console.error('Failed to submit review:', err);
+      alert('Có lỗi xảy ra. Vui lòng thử lại!');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleLike = async (reviewId: string) => {
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
 
-    try {
-      await reviewService.like(reviewId);
-      await fetchReviews();
-    } catch (err) {
-      console.warn('Backend like not available, using mock data');
-      // Mock like: update local state
-      setReviews(prev =>
-        prev.map(r =>
-          r.id === reviewId ? { ...r, likes: r.likes + 1 } : r
-        )
-      );
-    }
-  };
-
-  const handleDislike = async (reviewId: string) => {
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
-
-    try {
-      await reviewService.dislike(reviewId);
-      await fetchReviews();
-    } catch (err) {
-      console.warn('Backend dislike not available, using mock data');
-      // Mock dislike: update local state
-      setReviews(prev =>
-        prev.map(r =>
-          r.id === reviewId ? { ...r, dislikes: r.dislikes + 1 } : r
-        )
-      );
-    }
-  };
 
   const handleDelete = async (reviewId: string) => {
     try {
@@ -135,10 +88,8 @@ export const ReviewSection = ({
       setEditingReview(null);
       await fetchReviews();
     } catch (err) {
-      console.warn('Backend delete not available, using mock data');
-      // Mock delete: remove from local state
-      setReviews(prev => prev.filter(r => r.id !== reviewId));
-      setTotalReviews(prev => Math.max(0, prev - 1));
+      console.error('Failed to delete review:', err);
+      alert('Có lỗi xảy ra. Vui lòng thử lại!');
     }
   };
 
@@ -169,14 +120,11 @@ export const ReviewSection = ({
           <p className="text-gray-400">
             {totalReviews} đánh giá · Chia sẻ ý kiến của bạn về bộ phim
           </p>
-          {totalReviews > 0 && reviews.length > 0 && reviews[0].id.startsWith('mock-') && (
-            <p className="text-yellow-600 text-sm mt-2">💡 Hiển thị dữ liệu mẫu (backend đang phát triển)</p>
-          )}
         </div>
 
         {/* Review Form */}
         <ReviewForm
-          movieId={movieId}
+          imdbId={movieId}
           onSubmit={handleSubmitReview}
           isLoading={isSubmitting}
           isAuthenticated={isAuthenticated}
@@ -186,7 +134,7 @@ export const ReviewSection = ({
         {/* Edit Mode Indicator */}
         {editingReview && (
           <div className="bg-blue-900/20 border border-blue-500 text-blue-300 px-6 py-4 rounded-lg mb-6 flex justify-between items-center">
-            <span>Đang chỉnh sửa: "{editingReview.title}"</span>
+            <span>Đang chỉnh sửa đánh giá...</span>
             <button
               onClick={handleCancelEdit}
               className="text-blue-200 hover:text-blue-100 underline"
@@ -200,8 +148,6 @@ export const ReviewSection = ({
         <ReviewList
           reviews={reviews}
           currentUserId={currentUserId}
-          onLike={handleLike}
-          onDislike={handleDislike}
           onDelete={handleDelete}
           onEdit={handleEdit}
           isLoading={isLoading}

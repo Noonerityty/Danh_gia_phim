@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.movieapp.auth.security.UserPrincipal;
+import com.movieapp.common.dto.PaginatedResponse;
 import com.movieapp.review.dto.CreateReviewRequest;
 import com.movieapp.review.dto.ReviewResponse;
 import com.movieapp.review.dto.UpdateReviewRequest;
@@ -40,13 +41,15 @@ public class ReviewController {
     }
 
     @GetMapping("/movie/{imdbId}")
-    public ResponseEntity<List<ReviewResponse>> getReviewsForMovie(@PathVariable String imdbId) {
-        return ResponseEntity.ok(reviewService.getReviewsForMovie(imdbId));
+    public ResponseEntity<PaginatedResponse<ReviewResponse>> getReviewsForMovie(@PathVariable String imdbId) {
+        List<ReviewResponse> reviews = reviewService.getReviewsForMovie(imdbId);
+        return ResponseEntity.ok(new PaginatedResponse<>(reviews, reviews.size()));
     }
 
     @GetMapping("/my")
-    public ResponseEntity<List<ReviewResponse>> getMyReviews() {
-        return ResponseEntity.ok(reviewService.getMyReviews(currentUser().getId()));
+    public ResponseEntity<PaginatedResponse<ReviewResponse>> getMyReviews() {
+        List<ReviewResponse> reviews = reviewService.getMyReviews(currentUser().getId());
+        return ResponseEntity.ok(new PaginatedResponse<>(reviews, reviews.size()));
     }
 
     @PutMapping("/{id}")
