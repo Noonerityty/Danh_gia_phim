@@ -6,8 +6,6 @@ import type { Review } from '@/types';
 interface ReviewListProps {
   reviews: Review[];
   currentUserId?: string;
-  onLike: (reviewId: string) => Promise<void>;
-  onDislike: (reviewId: string) => Promise<void>;
   onDelete?: (reviewId: string) => Promise<void>;
   onEdit?: (review: Review) => void;
   isLoading?: boolean;
@@ -20,8 +18,6 @@ interface ReviewListProps {
 export const ReviewList = ({
   reviews,
   currentUserId,
-  onLike,
-  onDislike,
   onDelete,
   onEdit,
   isLoading = false,
@@ -60,8 +56,6 @@ export const ReviewList = ({
               key={review.id}
               review={review}
               currentUserId={currentUserId}
-              onLike={onLike}
-              onDislike={onDislike}
               onDelete={onDelete}
               onEdit={onEdit}
               isLoading={isLoading}

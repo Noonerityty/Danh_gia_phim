@@ -48,16 +48,14 @@ public class WatchlistControllerTest {
 
     private UserPrincipal testPrincipal;
     private String testUserId = "507f1f77bcf86cd799439011";
-    private String testMovieId = "507f1f77bcf86cd799439012";
+    private String testImdbId = "tt0318155";  // OMDB movie ID
     private org.bson.types.ObjectId userObjectId;
-    private org.bson.types.ObjectId movieObjectId;
 
     @BeforeEach
     public void setUp() {
         watchlistRepository.deleteAll();
         testPrincipal = new UserPrincipal(testUserId, "testuser", "password", "USER", true);
         userObjectId = new org.bson.types.ObjectId(testUserId);
-        movieObjectId = new org.bson.types.ObjectId(testMovieId);
     }
 
     @AfterEach
@@ -68,7 +66,7 @@ public class WatchlistControllerTest {
 
     @Test
     public void testAddToWatchlist_Success() throws Exception {
-        AddToWatchlistRequest request = new AddToWatchlistRequest(testMovieId);
+        AddToWatchlistRequest request = new AddToWatchlistRequest(testImdbId);
 
         Authentication auth = new SimpleAuthentication(testPrincipal);
         mockMvc.perform(post("/api/watchlist")
@@ -82,7 +80,7 @@ public class WatchlistControllerTest {
 
     @Test
     public void testAddToWatchlist_Duplicate() throws Exception {
-        AddToWatchlistRequest request = new AddToWatchlistRequest(testMovieId);
+        AddToWatchlistRequest request = new AddToWatchlistRequest(testImdbId);
 
         Authentication auth = new SimpleAuthentication(testPrincipal);
         mockMvc.perform(post("/api/watchlist")
@@ -102,28 +100,28 @@ public class WatchlistControllerTest {
 
     @Test
     public void testRemoveFromWatchlist_Success() throws Exception {
-        com.movieapp.watchlist.model.Watchlist item = new com.movieapp.watchlist.model.Watchlist(testUserId, testMovieId);
+        com.movieapp.watchlist.model.Watchlist item = new com.movieapp.watchlist.model.Watchlist(testUserId, testImdbId);
         watchlistRepository.save(item);
         
         Authentication auth = new SimpleAuthentication(testPrincipal);
-        mockMvc.perform(delete("/api/watchlist/{movieId}", testMovieId)
+        mockMvc.perform(delete("/api/watchlist/{imdbId}", testImdbId)
                 .with(authentication(auth)))
                 .andExpect(status().isOk());
 
-        assert !watchlistRepository.findByUserIdAndMovieId(userObjectId, movieObjectId).isPresent();
+        assert !watchlistRepository.findByUserIdAndImdbId(userObjectId, testImdbId).isPresent();
     }
 
     @Test
     public void testGetWatchlist_Success() throws Exception {
-        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, testMovieId));
-        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, "507f1f77bcf86cd799439013"));
+        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, testImdbId));
+        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, "tt0109830"));
 
         Authentication auth = new SimpleAuthentication(testPrincipal);
         mockMvc.perform(get("/api/watchlist")
                 .with(authentication(auth)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].movieId").exists())
+                .andExpect(jsonPath("$[0].imdbId").exists())
                 .andExpect(jsonPath("$[0].movieTitle").exists());
     }
 
@@ -138,10 +136,10 @@ public class WatchlistControllerTest {
 
     @Test
     public void testIsInWatchlist_MovieExists() throws Exception {
-        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, testMovieId));
+        watchlistRepository.save(new com.movieapp.watchlist.model.Watchlist(testUserId, testImdbId));
 
         Authentication auth = new SimpleAuthentication(testPrincipal);
-        mockMvc.perform(get("/api/watchlist/{movieId}", testMovieId)
+        mockMvc.perform(get("/api/watchlist/{imdbId}", testImdbId)
                 .with(authentication(auth)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.inWatchlist").value(true));
@@ -150,7 +148,7 @@ public class WatchlistControllerTest {
     @Test
     public void testIsInWatchlist_MovieNotExists() throws Exception {
         Authentication auth = new SimpleAuthentication(testPrincipal);
-        mockMvc.perform(get("/api/watchlist/{movieId}", testMovieId)
+        mockMvc.perform(get("/api/watchlist/{imdbId}", testImdbId)
                 .with(authentication(auth)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.inWatchlist").value(false));

@@ -3,7 +3,7 @@ import { Star } from 'lucide-react';
 import type { CreateReviewRequest } from '@/types';
 
 interface ReviewFormProps {
-  movieId: string;
+  imdbId: string;
   onSubmit: (review: CreateReviewRequest) => Promise<void>;
   isLoading?: boolean;
   isAuthenticated: boolean;
@@ -11,13 +11,12 @@ interface ReviewFormProps {
 }
 
 export const ReviewForm = ({
-  movieId,
+  imdbId,
   onSubmit,
   isLoading = false,
   isAuthenticated,
   onAuthRequired,
 }: ReviewFormProps) => {
-  const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [rating, setRating] = useState(5);
   const [error, setError] = useState<string | null>(null);
@@ -31,13 +30,8 @@ export const ReviewForm = ({
       return;
     }
 
-    if (!title.trim() || !content.trim()) {
-      setError('Vui lòng nhập tiêu đề và nội dung đánh giá');
-      return;
-    }
-
-    if (title.trim().length < 3) {
-      setError('Tiêu đề phải có ít nhất 3 ký tự');
+    if (!content.trim()) {
+      setError('Vui lòng nhập nội dung đánh giá');
       return;
     }
 
@@ -50,12 +44,10 @@ export const ReviewForm = ({
       setIsSubmitting(true);
       setError(null);
       await onSubmit({
-        movieId,
-        title: title.trim(),
+        imdbId,
         content: content.trim(),
         rating,
       });
-      setTitle('');
       setContent('');
       setRating(5);
     } catch (err) {
@@ -108,22 +100,6 @@ export const ReviewForm = ({
             ))}
           </div>
           <p className="text-sm text-gray-400 mt-1">{rating}/5 sao</p>
-        </div>
-
-        {/* Title */}
-        <div>
-          <label htmlFor="title" className="block text-sm font-semibold text-gray-300 mb-2">
-            Tiêu đề
-          </label>
-          <input
-            id="title"
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ví dụ: Bộ phim tuyệt vời!"
-            className="w-full bg-gray-700 border border-gray-600 text-white px-4 py-2 rounded-lg focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-colors"
-            disabled={isSubmitting || isLoading}
-          />
         </div>
 
         {/* Content */}

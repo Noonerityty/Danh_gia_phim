@@ -4,7 +4,7 @@ import java.time.Instant;
 
 public class WatchlistItemDto {
     private String id;
-    private String movieId;
+    private String imdbId;  // OMDB movie ID
     private String movieTitle;
     private String posterUrl;
     private Instant addedAt;
@@ -12,9 +12,9 @@ public class WatchlistItemDto {
     public WatchlistItemDto() {
     }
 
-    public WatchlistItemDto(String id, String movieId, String movieTitle, String posterUrl, Instant addedAt) {
+    public WatchlistItemDto(String id, String imdbId, String movieTitle, String posterUrl, Instant addedAt) {
         this.id = id;
-        this.movieId = movieId;
+        this.imdbId = imdbId;
         this.movieTitle = movieTitle;
         this.posterUrl = posterUrl;
         this.addedAt = addedAt;
@@ -28,12 +28,12 @@ public class WatchlistItemDto {
         this.id = id;
     }
 
-    public String getMovieId() {
-        return movieId;
+    public String getImdbId() {
+        return imdbId;
     }
 
-    public void setMovieId(String movieId) {
-        this.movieId = movieId;
+    public void setImdbId(String imdbId) {
+        this.imdbId = imdbId;
     }
 
     public String getMovieTitle() {

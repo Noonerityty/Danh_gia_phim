@@ -31,3 +31,9 @@ export type {
   Rating,
   RatingResponse,
 } from './rating';
+
+export type {
+  WatchlistItem,
+  AddToWatchlistRequest,
+  IsInWatchlistResponse,
+} from './watchlist';

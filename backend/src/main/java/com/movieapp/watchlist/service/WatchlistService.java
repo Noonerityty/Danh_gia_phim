@@ -22,20 +22,18 @@ public class WatchlistService {
         this.omdbMovieService = omdbMovieService;
     }
 
-    public void addToWatchlist(String userId, String movieId) {
+    public void addToWatchlist(String userId, String imdbId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        boolean exists = watchlistRepository.countByUserIdAndMovieId(userObjectId, movieObjectId) > 0;
+        boolean exists = watchlistRepository.countByUserIdAndImdbId(userObjectId, imdbId) > 0;
         if (!exists) {
-            Watchlist watchlist = new Watchlist(userObjectId, movieObjectId);
+            Watchlist watchlist = new Watchlist(userObjectId, imdbId);
             watchlistRepository.save(watchlist);
         }
     }
 
-    public void removeFromWatchlist(String userId, String movieId) {
+    public void removeFromWatchlist(String userId, String imdbId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        watchlistRepository.deleteByUserIdAndMovieId(userObjectId, movieObjectId);
+        watchlistRepository.deleteByUserIdAndImdbId(userObjectId, imdbId);
     }
 
     public List<WatchlistItemDto> getUserWatchlist(String userId) {
@@ -45,18 +43,17 @@ public class WatchlistService {
                 .collect(Collectors.toList());
     }
 
-    public boolean isInWatchlist(String userId, String movieId) {
+    public boolean isInWatchlist(String userId, String imdbId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        return watchlistRepository.findByUserIdAndMovieId(userObjectId, movieObjectId).isPresent();
+        return watchlistRepository.findByUserIdAndImdbId(userObjectId, imdbId).isPresent();
     }
 
     private WatchlistItemDto toWatchlistItemDto(Watchlist watchlist) {
         try {
-            OmdbMovieDto movieDetails = omdbMovieService.getMovieByImdbId(watchlist.getMovieId().toString());
+            OmdbMovieDto movieDetails = omdbMovieService.getMovieByImdbId(watchlist.getImdbId());
             return new WatchlistItemDto(
                 watchlist.getId(),
-                watchlist.getMovieId().toString(),
+                watchlist.getImdbId(),
                 movieDetails.getTitle(),
                 movieDetails.getPoster(),
                 watchlist.getAddedAt()
@@ -64,7 +61,7 @@ public class WatchlistService {
         } catch (Exception e) {
             return new WatchlistItemDto(
                 watchlist.getId(),
-                watchlist.getMovieId().toString(),
+                watchlist.getImdbId(),
                 "Unknown Title",
                 "https://via.placeholder.com/300x450?text=Not+Found",
                 watchlist.getAddedAt()

@@ -6,6 +6,7 @@ import {
   TrendingMoviesCarousel,
   PopularMoviesSection
 } from '@/components/movie';
+import { Header } from '@/components/common';
 import { movieService } from '@/services/movieService';
 import { ROUTES } from '@/lib/constants';
 import type { OmdbSearchItem } from '@/types/movie';
@@ -202,6 +203,9 @@ export const MovieSearchPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-900">
+      {/* Header */}
+      <Header />
+
       {/* Show Home when not searching */}
       {!isSearching ? (
         <>
@@ -241,7 +245,7 @@ export const MovieSearchPage = () => {
       ) : (
         <>
           {/* Search Results View */}
-          <div className="sticky top-0 z-10 bg-slate-900 border-b border-blue-800/30 shadow-lg py-6">
+          <div className="sticky top-16 z-10 bg-slate-900 border-b border-blue-800/30 shadow-lg py-6">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <button
                 onClick={handleResetSearch}

@@ -1,0 +1,74 @@
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { ROUTES } from '@/lib/constants';
+
+export const Header = () => {
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleWatchlistClick = () => {
+    navigate(ROUTES.WATCHLIST);
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate(ROUTES.LOGIN);
+  };
+
+  const handleHomeClick = () => {
+    navigate(ROUTES.HOME);
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-slate-900 to-slate-900/80 border-b border-blue-800/30 backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <button
+            onClick={handleHomeClick}
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
+            <div className="bg-gradient-to-r from-yellow-400 to-yellow-600 px-3 py-1 rounded-lg shadow-lg">
+              <span className="text-2xl font-black text-blue-900">OMDb</span>
+            </div>
+            <span className="text-white font-semibold hidden sm:inline">Movie Review</span>
+          </button>
+
+          {/* Navigation Buttons */}
+          <nav className="flex items-center gap-2 sm:gap-4">
+            {/* Watchlist Button */}
+            <button
+              onClick={handleWatchlistClick}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+              </svg>
+              <span className="hidden sm:inline">Watchlist</span>
+            </button>
+
+            {/* User Profile / Logout */}
+            {user && (
+              <div className="flex items-center gap-2 sm:gap-4">
+                <span className="text-gray-300 text-sm hidden sm:inline">
+                  {user.username}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors duration-200"
+                >
+                  <span className="hidden sm:inline">Logout</span>
+                  <span className="sm:hidden">Exit</span>
+                </button>
+              </div>
+            )}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+};
