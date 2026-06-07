@@ -19,11 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.movieapp.auth.dto.AuthResponse;
 import com.movieapp.auth.dto.LoginRequest;
+import com.movieapp.auth.dto.SignupRequest;
 import com.movieapp.auth.model.User;
 import com.movieapp.auth.repository.UserRepository;
 import com.movieapp.auth.security.JwtTokenProvider;
 import com.movieapp.auth.security.TokenBlacklistService;
 import com.movieapp.auth.security.UserPrincipal;
+import com.movieapp.auth.service.AuthService;
 
 import jakarta.validation.Valid;
 
@@ -36,17 +38,26 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final TokenBlacklistService tokenBlacklistService;
+    private final AuthService authService;
 
     public AuthController(AuthenticationManager authenticationManager,
                           JwtTokenProvider tokenProvider,
                           UserRepository userRepository,
                           PasswordEncoder passwordEncoder,
-                          TokenBlacklistService tokenBlacklistService) {
+                          TokenBlacklistService tokenBlacklistService,
+                          AuthService authService) {
         this.authenticationManager = authenticationManager;
         this.tokenProvider = tokenProvider;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.tokenBlacklistService = tokenBlacklistService;
+        this.authService = authService;
+    }
+
+    @PostMapping("/signup")
+    public ResponseEntity<AuthResponse> signup(@Valid @RequestBody SignupRequest request) {
+        AuthResponse response = authService.signup(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PostMapping("/login")

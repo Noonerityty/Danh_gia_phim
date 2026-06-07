@@ -13,7 +13,7 @@ public class User {
     private String username;
     private String email;
     private String passwordHash;
-    private String role;
+    private String role = "USER";
     private Boolean isActive = true;
     private Instant createdAt;
     private Profile profile;

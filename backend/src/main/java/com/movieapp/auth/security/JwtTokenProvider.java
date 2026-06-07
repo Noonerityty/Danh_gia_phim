@@ -32,6 +32,7 @@ public class JwtTokenProvider {
         return Jwts.builder()
                 .setSubject(principal.getUsername())
                 .claim("role", principal.getRole())
+                .claim("userId", principal.getId())
                 .setIssuedAt(now)
                 .setExpiration(expiryDate)
                 .signWith(secretKey)
