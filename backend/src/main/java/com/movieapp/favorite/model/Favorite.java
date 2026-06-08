@@ -11,13 +11,13 @@ public class Favorite {
     @Id
     private String id;
     private ObjectId userId;
-    private ObjectId movieId;
+    private String movieId;  // IMDB ID (e.g., "tt0107362")
     private Instant addedAt;
 
     public Favorite() {
     }
 
-    public Favorite(ObjectId userId, ObjectId movieId) {
+    public Favorite(ObjectId userId, String movieId) {
         this.userId = userId;
         this.movieId = movieId;
         this.addedAt = Instant.now();
@@ -25,7 +25,7 @@ public class Favorite {
 
     public Favorite(String userId, String movieId) {
         this.userId = new ObjectId(userId);
-        this.movieId = new ObjectId(movieId);
+        this.movieId = movieId;
         this.addedAt = Instant.now();
     }
 
@@ -45,11 +45,11 @@ public class Favorite {
         this.userId = userId;
     }
 
-    public ObjectId getMovieId() {
+    public String getMovieId() {
         return movieId;
     }
 
-    public void setMovieId(ObjectId movieId) {
+    public void setMovieId(String movieId) {
         this.movieId = movieId;
     }
 

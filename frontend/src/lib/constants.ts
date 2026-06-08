@@ -8,6 +8,7 @@ export const ROUTES = {
   SEARCH: '/search',
   MY_REVIEWS: '/my-reviews',
   WATCHLIST: '/watchlist',
+  FAVORITES: '/favorites',
   PROFILE: '/profile/:id',
 } as const;
 

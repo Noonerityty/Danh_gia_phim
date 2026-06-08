@@ -48,16 +48,14 @@ public class FavoriteControllerTest {
 
     private UserPrincipal testPrincipal;
     private String testUserId = "507f1f77bcf86cd799439011";
-    private String testMovieId = "507f1f77bcf86cd799439012";
+    private String testMovieId = "tt0107362";  // IMDB ID
     private org.bson.types.ObjectId userObjectId;
-    private org.bson.types.ObjectId movieObjectId;
 
     @BeforeEach
     public void setUp() {
         favoriteRepository.deleteAll();
         testPrincipal = new UserPrincipal(testUserId, "testuser", "password", "USER", true);
         userObjectId = new org.bson.types.ObjectId(testUserId);
-        movieObjectId = new org.bson.types.ObjectId(testMovieId);
     }
 
     @AfterEach
@@ -110,13 +108,13 @@ public class FavoriteControllerTest {
                 .with(authentication(auth)))
                 .andExpect(status().isOk());
 
-        assert !favoriteRepository.findByUserIdAndMovieId(userObjectId, movieObjectId).isPresent();
+        assert !favoriteRepository.findByUserIdAndMovieId(userObjectId, testMovieId).isPresent();
     }
 
     @Test
     public void testGetFavorites_Success() throws Exception {
         favoriteRepository.save(new com.movieapp.favorite.model.Favorite(testUserId, testMovieId));
-        favoriteRepository.save(new com.movieapp.favorite.model.Favorite(testUserId, "507f1f77bcf86cd799439013"));
+        favoriteRepository.save(new com.movieapp.favorite.model.Favorite(testUserId, "tt0107363"));
 
         Authentication auth = new SimpleAuthentication(testPrincipal);
         mockMvc.perform(get("/api/favorites")

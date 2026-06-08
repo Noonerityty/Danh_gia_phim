@@ -24,18 +24,16 @@ public class FavoriteService {
 
     public void addToFavorites(String userId, String movieId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        boolean exists = favoriteRepository.countByUserIdAndMovieId(userObjectId, movieObjectId) > 0;
+        boolean exists = favoriteRepository.countByUserIdAndMovieId(userObjectId, movieId) > 0;
         if (!exists) {
-            Favorite favorite = new Favorite(userObjectId, movieObjectId);
+            Favorite favorite = new Favorite(userObjectId, movieId);
             favoriteRepository.save(favorite);
         }
     }
 
     public void removeFromFavorites(String userId, String movieId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        favoriteRepository.deleteByUserIdAndMovieId(userObjectId, movieObjectId);
+        favoriteRepository.deleteByUserIdAndMovieId(userObjectId, movieId);
     }
 
     public List<FavoriteItemDto> getUserFavorites(String userId) {
@@ -47,16 +45,15 @@ public class FavoriteService {
 
     public boolean isFavorite(String userId, String movieId) {
         ObjectId userObjectId = new ObjectId(userId);
-        ObjectId movieObjectId = new ObjectId(movieId);
-        return favoriteRepository.findByUserIdAndMovieId(userObjectId, movieObjectId).isPresent();
+        return favoriteRepository.findByUserIdAndMovieId(userObjectId, movieId).isPresent();
     }
 
     private FavoriteItemDto toFavoriteItemDto(Favorite favorite) {
         try {
-            OmdbMovieDto movieDetails = omdbMovieService.getMovieByImdbId(favorite.getMovieId().toString());
+            OmdbMovieDto movieDetails = omdbMovieService.getMovieByImdbId(favorite.getMovieId());
             return new FavoriteItemDto(
                 favorite.getId(),
-                favorite.getMovieId().toString(),
+                favorite.getMovieId(),
                 movieDetails.getTitle(),
                 movieDetails.getPoster(),
                 favorite.getAddedAt()
@@ -64,7 +61,7 @@ public class FavoriteService {
         } catch (Exception e) {
             return new FavoriteItemDto(
                 favorite.getId(),
-                favorite.getMovieId().toString(),
+                favorite.getMovieId(),
                 "Unknown Title",
                 "https://via.placeholder.com/300x450?text=Not+Found",
                 favorite.getAddedAt()

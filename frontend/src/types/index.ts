@@ -37,3 +37,9 @@ export type {
   AddToWatchlistRequest,
   IsInWatchlistResponse,
 } from './watchlist';
+
+export type {
+  FavoriteItem,
+  AddToFavoriteRequest,
+  IsFavoriteResponse,
+} from './favorite';

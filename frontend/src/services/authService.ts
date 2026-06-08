@@ -43,9 +43,56 @@ export const authService = {
     }
   },
 
-  // Đăng ký (vẫn dùng mock vì backend chưa có endpoint)
-  register: (data: RegisterRequest) =>
-    mockAuthService.register(data),
+  // Đăng ký sử dụng API thật
+  register: async (data: RegisterRequest): Promise<{ data: AuthResponse }> => {
+    try {
+      const response = await api.post('/auth/signup', {
+        username: data.username,
+        email: data.email,
+        password: data.password,
+      });
+
+      const { token, id, username, email, expiresAt, role } = response.data;
+
+      // Lưu email để dùng khi getCurrentUser
+      sessionStorage.setItem('userEmail', email);
+
+      return {
+        data: {
+          token,
+          user: {
+            id,
+            username,
+            email,
+          },
+        },
+      };
+    } catch (error: any) {
+      // Xử lý lỗi từ backend
+      if (error.response?.status === 409) {
+        // Conflict - email hoặc username đã tồn tại
+        const message = error.response.data?.message || 'Email hoặc tên đăng nhập đã được sử dụng';
+        throw {
+          response: {
+            status: 409,
+            data: { message },
+          },
+        };
+      }
+      if (error.response?.status === 400) {
+        // Validation error
+        throw {
+          response: {
+            status: 400,
+            data: {
+              message: error.response.data?.message || 'Dữ liệu không hợp lệ',
+            },
+          },
+        };
+      }
+      throw error;
+    }
+  },
 
   // Đăng xuất
   logout: async () => {

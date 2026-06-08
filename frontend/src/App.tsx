@@ -2,11 +2,11 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
-import { MovieSearchPage, MovieDetailPage, WatchlistPage } from '@/pages';
+import { SignUpPage } from '@/components/auth/SignUpPage';
+import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage } from '@/pages';
 
 // Placeholder pages - sẽ tạo sau
 const HomePage = () => <div className="p-8">Home Page</div>;
-const RegisterPage = () => <div className="p-8">Register Page</div>;
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -38,7 +38,7 @@ function AppRoutes() {
         </ProtectedRoute>
       } />
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-      <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+      <Route path={ROUTES.REGISTER} element={<SignUpPage />} />
       
       {/* Movie Routes */}
       <Route
@@ -72,6 +72,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <WatchlistPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.FAVORITES}
+        element={
+          <ProtectedRoute>
+            <FavoritesPage />
           </ProtectedRoute>
         }
       />

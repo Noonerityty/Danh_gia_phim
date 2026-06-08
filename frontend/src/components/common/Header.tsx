@@ -10,6 +10,10 @@ export const Header = () => {
     navigate(ROUTES.WATCHLIST);
   };
 
+  const handleFavoritesClick = () => {
+    navigate(ROUTES.FAVORITES);
+  };
+
   const handleLogout = () => {
     logout();
     navigate(ROUTES.LOGIN);
@@ -49,6 +53,21 @@ export const Header = () => {
                 <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
               </svg>
               <span className="hidden sm:inline">Watchlist</span>
+            </button>
+
+            {/* Favorites Button */}
+            <button
+              onClick={handleFavoritesClick}
+              className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M9.172 15.172a4 4 0 015.656 0l2.83-2.83a6 6 0 00-8.488-8.488l2.83 2.83a4 4 0 010 5.656l-2.83 2.83zm9.9-1.414l-2.83-2.83a4 4 0 00-5.656 0l-2.83 2.83a6 6 0 008.488 8.488l-2.83-2.83a4 4 0 010-5.656z" />
+              </svg>
+              <span className="hidden sm:inline">Favorites</span>
             </button>
 
             {/* User Profile / Logout */}
