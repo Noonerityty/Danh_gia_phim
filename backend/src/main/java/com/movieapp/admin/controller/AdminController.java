@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.movieapp.admin.dto.AdminUserResponse;
+import com.movieapp.admin.dto.AdminReviewResponse;
 import com.movieapp.admin.dto.UpdateRoleRequest;
 import com.movieapp.admin.service.AdminService;
 
@@ -27,6 +28,7 @@ public class AdminController {
         this.adminService = adminService;
     }
 
+    //User management endpoints
     @GetMapping("/users")
     public ResponseEntity<List<AdminUserResponse>> getAllUsers() {
         return ResponseEntity.ok(adminService.getAllUsers());
@@ -53,6 +55,29 @@ public class AdminController {
     @PatchMapping("/users/{id}/reactivate")
     public ResponseEntity<Void> reactivateUser(@PathVariable String id) {
         adminService.reactivateUser(id);
+        return ResponseEntity.ok().build();
+    }
+
+    // Review management endpoints
+    @GetMapping("/reviews/movie/{imdbId}")
+    public ResponseEntity<List<AdminReviewResponse>> getReviewsForMovie(@PathVariable String imdbId) {
+        return ResponseEntity.ok(adminService.getReviewsForMovieAdmin(imdbId));
+    }
+
+    @GetMapping("/reviews/user/{userId}")
+    public ResponseEntity<List<AdminReviewResponse>> getReviewsByUser(@PathVariable String userId) {
+        return ResponseEntity.ok(adminService.getReviewsByUserAdmin(userId));
+    }
+
+    @PatchMapping("/reviews/{reviewId}/restore")
+    public ResponseEntity<Void> restoreReview(@PathVariable String reviewId) {
+        adminService.restoreReview(reviewId);
+        return ResponseEntity.ok().build();
+    }
+
+    @PatchMapping("/reviews/{reviewId}/delete")
+    public ResponseEntity<Void> deleteReview(@PathVariable String reviewId) {
+        adminService.deleteReview(reviewId);
         return ResponseEntity.ok().build();
     }
 }

@@ -10,7 +10,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -22,7 +21,6 @@ import com.movieapp.auth.dto.LoginRequest;
 import com.movieapp.auth.dto.SignupRequest;
 import com.movieapp.auth.security.JwtTokenProvider;
 import com.movieapp.auth.security.TokenBlacklistService;
-import com.movieapp.auth.security.UserPrincipal;
 import com.movieapp.auth.service.AuthService;
 import com.movieapp.user.model.User;
 import com.movieapp.user.repository.UserRepository;

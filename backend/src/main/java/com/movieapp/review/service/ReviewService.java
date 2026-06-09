@@ -35,19 +35,20 @@ public class ReviewService {
         review.setRating(request.getRating());
         review.setCreatedAt(Instant.now());
         review.setUpdatedAt(Instant.now());
+        review.setIsActive(true);
 
         return ReviewResponse.from(reviewRepository.save(review));
     }
 
     public List<ReviewResponse> getReviewsForMovie(String imdbId) {
-        return reviewRepository.findByImdbIdOrderByCreatedAtDesc(imdbId)
+        return reviewRepository.findByImdbIdAndIsActiveTrueOrderByCreatedAtDesc(imdbId)
                 .stream()
                 .map(ReviewResponse::from)
                 .toList();
     }
 
     public List<ReviewResponse> getMyReviews(String userId) {
-        return reviewRepository.findByUserIdOrderByCreatedAtDesc(userId)
+        return reviewRepository.findByUserIdAndIsActiveTrueOrderByCreatedAtDesc(userId)
                 .stream()
                 .map(ReviewResponse::from)
                 .toList();
@@ -59,6 +60,9 @@ public class ReviewService {
 
         if (!review.getUserId().equals(userId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only edit your own reviews");
+        }
+        if (!review.getIsActive()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cannot edit a deleted review");
         }
 
         review.setContent(request.getContent());
@@ -75,12 +79,17 @@ public class ReviewService {
         if (!review.getUserId().equals(userId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only delete your own reviews");
         }
-
-        reviewRepository.delete(review);
+        if (!review.getIsActive()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Review does not exist or has already been deleted");
+        }
+        //soft delete
+        review.setIsActive(false);
+        reviewRepository.save(review);
     }
 
     public boolean isReviewOwner(String reviewId, String userId) {
         return reviewRepository.findById(reviewId)
+                .filter(review -> review.getIsActive())
                 .map(review -> review.getUserId().equals(userId))
                 .orElse(false);
     }
