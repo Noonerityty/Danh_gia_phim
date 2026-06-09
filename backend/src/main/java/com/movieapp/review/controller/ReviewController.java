@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,12 +48,14 @@ public class ReviewController {
     }
 
     @GetMapping("/my")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
     public ResponseEntity<PaginatedResponse<ReviewResponse>> getMyReviews() {
         List<ReviewResponse> reviews = reviewService.getMyReviews(currentUser().getId());
         return ResponseEntity.ok(new PaginatedResponse<>(reviews, reviews.size()));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("@reviewService.isReviewOwner(#id, principal.id)")
     public ResponseEntity<ReviewResponse> updateReview(
             @PathVariable String id,
             @Valid @RequestBody UpdateReviewRequest request) {
@@ -60,6 +63,7 @@ public class ReviewController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @reviewService.isReviewOwner(#id, principal.id)")
     public ResponseEntity<Void> deleteReview(@PathVariable String id) {
         reviewService.deleteReview(id, currentUser().getId());
         return ResponseEntity.noContent().build();

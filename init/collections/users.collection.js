@@ -10,6 +10,7 @@ db.createCollection("users", {
         role:         { bsonType: "string", enum: ["USER", "ADMIN"] },
         isActive:     { bsonType: "bool" },
         createdAt:    { bsonType: "date" },
+        updatedAt:    { bsonType: "date" },
         // Embedded profile (denormalized for fast reads)
         profile: {
           bsonType: "object",

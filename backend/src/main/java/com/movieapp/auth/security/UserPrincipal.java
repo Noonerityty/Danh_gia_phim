@@ -8,7 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.movieapp.auth.model.User;
+import com.movieapp.user.model.User;
 
 public class UserPrincipal implements UserDetails {
     private final String id;
@@ -36,7 +36,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_" + role));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role)); // "ROLE_" prefix is a convention in Spring Security
     }
 
     public String getId() {

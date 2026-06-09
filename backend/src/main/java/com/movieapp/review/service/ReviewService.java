@@ -78,4 +78,10 @@ public class ReviewService {
 
         reviewRepository.delete(review);
     }
+
+    public boolean isReviewOwner(String reviewId, String userId) {
+        return reviewRepository.findById(reviewId)
+                .map(review -> review.getUserId().equals(userId))
+                .orElse(false);
+    }
 }
