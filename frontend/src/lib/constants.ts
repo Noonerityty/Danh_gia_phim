@@ -9,7 +9,7 @@ export const ROUTES = {
   MY_REVIEWS: '/my-reviews',
   WATCHLIST: '/watchlist',
   FAVORITES: '/favorites',
-  PROFILE: '/profile/:id',
+  PROFILE: '/profile',
 } as const;
 
 export const THEME = {

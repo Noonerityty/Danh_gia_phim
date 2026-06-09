@@ -18,7 +18,7 @@ public class CorsConfig implements WebMvcConfigurer {
             java.util.Arrays.asList("http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173")
         );
         configuration.setAllowedMethods(
-            java.util.Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
+            java.util.Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         );
         configuration.setAllowedHeaders(java.util.Collections.singletonList("*"));
         configuration.setAllowCredentials(true);
@@ -33,7 +33,7 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins("http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true)
                 .maxAge(3600);

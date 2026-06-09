@@ -18,6 +18,10 @@ export type {
 export type {
   User,
   UserProfile,
+  Preferences,
+  Profile,
+  UserProfileResponse,
+  UpdateProfileRequest,
 } from './user';
 
 export type {

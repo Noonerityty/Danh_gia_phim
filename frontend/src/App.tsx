@@ -3,7 +3,7 @@ import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
 import { SignUpPage } from '@/components/auth/SignUpPage';
-import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage } from '@/pages';
+import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage, UserProfilePage } from '@/pages';
 
 // Placeholder pages - sẽ tạo sau
 const HomePage = () => <div className="p-8">Home Page</div>;
@@ -80,6 +80,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <FavoritesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.PROFILE}
+        element={
+          <ProtectedRoute>
+            <UserProfilePage />
           </ProtectedRoute>
         }
       />

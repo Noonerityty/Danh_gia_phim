@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
+import { User } from 'lucide-react';
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -12,6 +13,10 @@ export const Header = () => {
 
   const handleFavoritesClick = () => {
     navigate(ROUTES.FAVORITES);
+  };
+
+  const handleProfileClick = () => {
+    navigate(ROUTES.PROFILE);
   };
 
   const handleLogout = () => {
@@ -73,6 +78,15 @@ export const Header = () => {
             {/* User Profile / Logout */}
             {user && (
               <div className="flex items-center gap-2 sm:gap-4">
+                {/* Profile Button */}
+                <button
+                  onClick={handleProfileClick}
+                  className="flex items-center gap-2 px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                >
+                  <User className="w-5 h-5" />
+                  <span className="hidden sm:inline">Hồ sơ</span>
+                </button>
+
                 <span className="text-gray-300 text-sm hidden sm:inline">
                   {user.username}
                 </span>
