@@ -64,7 +64,7 @@ public class ReviewController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or @reviewService.isReviewOwner(#id, principal.id)")
+    @PreAuthorize("@reviewService.isReviewOwner(#id, principal.id)")
     public ResponseEntity<Void> deleteReview(@PathVariable String id, @AuthenticationPrincipal UserPrincipal principal) {
         reviewService.deleteReview(id, principal.getId());
         return ResponseEntity.noContent().build();
