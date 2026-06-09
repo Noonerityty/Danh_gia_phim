@@ -27,7 +27,8 @@ public class UserController {
 
     @GetMapping("/me")
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<UserProfileResponse> getMyProfile(@AuthenticationPrincipal UserPrincipal principal) {
+    public ResponseEntity<UserProfileResponse> getMyProfile(
+            @AuthenticationPrincipal UserPrincipal principal) {
         return ResponseEntity.ok(userService.getUserProfile(principal.getId()));
     }
 
