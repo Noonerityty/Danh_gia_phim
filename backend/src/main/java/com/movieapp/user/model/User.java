@@ -1,12 +1,16 @@
-package com.movieapp.auth.model;
+package com.movieapp.user.model;
 
 import java.time.Instant;
 import java.util.List;
 
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "users")
+@CompoundIndex(name = "username_email_idx", def = "{'username': 1, 'email': 1}")
 public class User {
     @Id
     private String id;
@@ -15,7 +19,10 @@ public class User {
     private String passwordHash;
     private String role = "USER";
     private Boolean isActive = true;
+    @CreatedDate
     private Instant createdAt;
+    @LastModifiedDate
+    private Instant updatedAt;
     private Profile profile;
 
     public User() {

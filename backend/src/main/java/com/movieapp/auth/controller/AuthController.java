@@ -20,12 +20,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.movieapp.auth.dto.AuthResponse;
 import com.movieapp.auth.dto.LoginRequest;
 import com.movieapp.auth.dto.SignupRequest;
-import com.movieapp.auth.model.User;
-import com.movieapp.auth.repository.UserRepository;
 import com.movieapp.auth.security.JwtTokenProvider;
 import com.movieapp.auth.security.TokenBlacklistService;
 import com.movieapp.auth.security.UserPrincipal;
 import com.movieapp.auth.service.AuthService;
+import com.movieapp.user.model.User;
+import com.movieapp.user.repository.UserRepository;
 
 import jakarta.validation.Valid;
 
@@ -99,35 +99,5 @@ public class AuthController {
         tokenBlacklistService.blacklist(token, tokenProvider.getExpiryFromToken(token));
         SecurityContextHolder.clearContext();
         return ResponseEntity.ok().build();
-    }
-
-    @GetMapping("/me")
-    public ResponseEntity<UserProfile> profile() {
-        var principal = (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(new UserProfile(principal.getId(), principal.getUsername(), principal.getRole()));
-    }
-
-    public static class UserProfile {
-        private final String id;
-        private final String username;
-        private final String role;
-
-        public UserProfile(String id, String username, String role) {
-            this.id = id;
-            this.username = username;
-            this.role = role;
-        }
-
-        public String getId() {
-            return id;
-        }
-
-        public String getUsername() {
-            return username;
-        }
-
-        public String getRole() {
-            return role;
-        }
     }
 }
