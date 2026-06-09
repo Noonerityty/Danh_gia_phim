@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -63,9 +64,9 @@ public class ReviewController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or @reviewService.isReviewOwner(#id, principal.id)")
-    public ResponseEntity<Void> deleteReview(@PathVariable String id) {
-        reviewService.deleteReview(id, currentUser().getId());
+    @PreAuthorize("@reviewService.isReviewOwner(#id, principal.id)")
+    public ResponseEntity<Void> deleteReview(@PathVariable String id, @AuthenticationPrincipal UserPrincipal principal) {
+        reviewService.deleteReview(id, principal.getId());
         return ResponseEntity.noContent().build();
     }
 
