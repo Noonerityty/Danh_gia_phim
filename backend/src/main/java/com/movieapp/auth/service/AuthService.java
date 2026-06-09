@@ -4,11 +4,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.movieapp.auth.dto.SignupRequest;
-import com.movieapp.auth.model.User;
-import com.movieapp.auth.repository.UserRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import com.movieapp.auth.security.JwtTokenProvider;
 import com.movieapp.auth.security.UserPrincipal;
+import com.movieapp.user.model.User;
+import com.movieapp.user.repository.UserRepository;
 import com.movieapp.auth.dto.AuthResponse;
 
 import org.springframework.http.HttpStatus;

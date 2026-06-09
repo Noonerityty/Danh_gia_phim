@@ -8,8 +8,8 @@ import org.springframework.context.event.EventListener;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.movieapp.auth.model.User;
-import com.movieapp.auth.repository.UserRepository;
+import com.movieapp.user.model.User;
+import com.movieapp.user.repository.UserRepository;
 
 @Component
 public class UserDataInitializer {
