@@ -3,10 +3,11 @@ import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
 import { SignUpPage } from '@/components/auth/SignUpPage';
-import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage, UserProfilePage } from '@/pages';
+import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage, UserProfilePage, AdminPage, AdminUsersPage, AdminReviewsPage } from '@/pages';
+import { AdminProtectedRoute } from '@/components/admin/AdminProtectedRoute';
 
-// Placeholder pages - sẽ tạo sau
-const HomePage = () => <div className="p-8">Home Page</div>;
+// TODO: Implement HomePage component
+// const HomePage = () => <div className="p-8">Home Page</div>;
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -89,6 +90,32 @@ function AppRoutes() {
           <ProtectedRoute>
             <UserProfilePage />
           </ProtectedRoute>
+        }
+      />
+
+      {/* Admin Routes */}
+      <Route
+        path="/admin"
+        element={
+          <AdminProtectedRoute>
+            <AdminPage />
+          </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <AdminProtectedRoute>
+            <AdminUsersPage />
+          </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/reviews"
+        element={
+          <AdminProtectedRoute>
+            <AdminReviewsPage />
+          </AdminProtectedRoute>
         }
       />
     </Routes>

@@ -10,6 +10,9 @@ export const ROUTES = {
   WATCHLIST: '/watchlist',
   FAVORITES: '/favorites',
   PROFILE: '/profile',
+  ADMIN_DASHBOARD: '/admin',
+  ADMIN_USERS: '/admin/users',
+  ADMIN_REVIEWS: '/admin/reviews',
 } as const;
 
 export const THEME = {

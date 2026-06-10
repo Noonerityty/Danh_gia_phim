@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+// ReviewList component
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ReviewItem } from './ReviewItem';
 import type { Review } from '@/types';

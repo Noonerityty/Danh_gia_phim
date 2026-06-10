@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Camera, X } from 'lucide-react';
 import type { UpdateProfileRequest, UserProfileResponse } from '@/types';
 

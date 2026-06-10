@@ -12,7 +12,7 @@ export type {
 
 export type {
   Review,
-  ReviewResponse,
+  CreateReviewRequest,
 } from './review';
 
 export type {
@@ -33,7 +33,7 @@ export type {
 
 export type {
   Rating,
-  RatingResponse,
+  RatingStats,
 } from './rating';
 
 export type {
@@ -47,3 +47,10 @@ export type {
   AddToFavoriteRequest,
   IsFavoriteResponse,
 } from './favorite';
+
+export type {
+  AdminUser,
+  AdminReview,
+  UpdateRoleRequest,
+  AdminStats,
+} from './admin';

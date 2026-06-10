@@ -24,9 +24,27 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Extract error message from Spring Boot error response
+    if (error.response?.data?.message) {
+      error.message = error.response.data.message;
+    }
+    
     if (error.response?.status === 401) {
-      sessionStorage.removeItem('token');
-      window.location.href = '/login';
+      // Public endpoints that don't require auth - don't redirect
+      const publicEndpoints = [
+        '/api/reviews/movie/',
+        '/api/movies/omdb/',
+        '/api/auth/',
+      ];
+      
+      const isPublicEndpoint = publicEndpoints.some(endpoint => 
+        error.config?.url?.includes(endpoint)
+      );
+      
+      if (!isPublicEndpoint) {
+        sessionStorage.removeItem('token');
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

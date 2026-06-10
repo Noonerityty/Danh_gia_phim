@@ -30,16 +30,17 @@ export const ReviewSection = ({
   // Load reviews
   useEffect(() => {
     fetchReviews();
-  }, [movieId, currentPage]);
+  }, [movieId]);
 
   const fetchReviews = async () => {
     try {
       setIsLoading(true);
-      const response = await reviewService.getByMovieId(movieId, currentPage);
+      const response = await reviewService.getByMovieId(movieId);
       const data = response.data?.data || [];
       const total = response.data?.total || 0;
       setReviews(data);
       setTotalReviews(total);
+      setCurrentPage(1); // Reset to page 1 when fetching new movie
     } catch (err) {
       console.error('Failed to fetch reviews:', err);
       setReviews([]);
@@ -48,6 +49,11 @@ export const ReviewSection = ({
       setIsLoading(false);
     }
   };
+
+  // Slice reviews for current page (client-side pagination)
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedReviews = reviews.slice(startIndex, endIndex);
 
   const handleSubmitReview = async (data: CreateReviewRequest) => {
     try {
@@ -74,7 +80,7 @@ export const ReviewSection = ({
       await fetchReviews();
     } catch (err) {
       console.error('Failed to submit review:', err);
-      alert('Có lỗi xảy ra. Vui lòng thử lại!');
+      throw err; // Rethrow để ReviewForm bắt và hiển thị
     } finally {
       setIsSubmitting(false);
     }
@@ -89,7 +95,7 @@ export const ReviewSection = ({
       await fetchReviews();
     } catch (err) {
       console.error('Failed to delete review:', err);
-      alert('Có lỗi xảy ra. Vui lòng thử lại!');
+      alert(err instanceof Error ? err.message : 'Lỗi xóa đánh giá');
     }
   };
 
@@ -146,7 +152,7 @@ export const ReviewSection = ({
 
         {/* Reviews List */}
         <ReviewList
-          reviews={reviews}
+          reviews={paginatedReviews}
           currentUserId={currentUserId}
           onDelete={handleDelete}
           onEdit={handleEdit}

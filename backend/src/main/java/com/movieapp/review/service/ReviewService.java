@@ -23,8 +23,8 @@ public class ReviewService {
     }
 
     public ReviewResponse createReview(String userId, String username, CreateReviewRequest request) {
-        reviewRepository.findByUserIdAndImdbId(userId, request.getImdbId()).ifPresent(existing -> {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "You have already reviewed this movie");
+        reviewRepository.findByUserIdAndImdbIdAndIsActiveTrue(userId, request.getImdbId()).ifPresent(existing -> {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bạn đã bình luận phim này rồi. Không thể bình luận thêm lần nữa.");
         });
 
         Review review = new Review();
@@ -43,6 +43,7 @@ public class ReviewService {
     public List<ReviewResponse> getReviewsForMovie(String imdbId) {
         return reviewRepository.findByImdbIdAndIsActiveTrueOrderByCreatedAtDesc(imdbId)
                 .stream()
+                .limit(50)  // Giới hạn 50 reviews mới nhất
                 .map(ReviewResponse::from)
                 .toList();
     }
@@ -56,13 +57,13 @@ public class ReviewService {
 
     public ReviewResponse updateReview(String reviewId, String userId, UpdateReviewRequest request) {
         Review review = reviewRepository.findById(reviewId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Review not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Đánh giá không tồn tại"));
 
         if (!review.getUserId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only edit your own reviews");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn chỉ có thể chỉnh sửa đánh giá của mình");
         }
         if (!review.getIsActive()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cannot edit a deleted review");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không thể chỉnh sửa đánh giá đã xóa");
         }
 
         review.setContent(request.getContent());
@@ -74,13 +75,13 @@ public class ReviewService {
 
     public void deleteReview(String reviewId, String userId) {
         Review review = reviewRepository.findById(reviewId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Review not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Đánh giá không tồn tại"));
 
         if (!review.getUserId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only delete your own reviews");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bạn chỉ có thể xóa đánh giá của mình");
         }
         if (!review.getIsActive()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Review does not exist or has already been deleted");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Đánh giá không tồn tại hoặc đã bị xóa");
         }
         //soft delete
         review.setIsActive(false);

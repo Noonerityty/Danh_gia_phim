@@ -1,4 +1,4 @@
-import { User, Mail, Calendar, Award } from 'lucide-react';
+import { User, Mail, Award } from 'lucide-react';
 import type { UserProfileResponse } from '@/types';
 
 interface ProfileHeaderProps {

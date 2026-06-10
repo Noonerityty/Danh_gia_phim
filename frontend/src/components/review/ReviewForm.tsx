@@ -50,8 +50,25 @@ export const ReviewForm = ({
       });
       setContent('');
       setRating(5);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể tạo đánh giá');
+    } catch (err: any) {
+      // Parse error message from API
+      let errorMessage = 'Không thể tạo đánh giá';
+      
+      // Check if it's an axios error with response
+      if (err.response?.data) {
+        // Try different error response formats
+        if (typeof err.response.data === 'string') {
+          errorMessage = err.response.data;
+        } else if (err.response.data.detail) {
+          errorMessage = err.response.data.detail;
+        } else if (err.response.data.message) {
+          errorMessage = err.response.data.message;
+        }
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }

@@ -5,7 +5,7 @@ import { User } from 'lucide-react';
 
 export const Header = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, userRole } = useAuth();
 
   const handleWatchlistClick = () => {
     navigate(ROUTES.WATCHLIST);
@@ -17,6 +17,10 @@ export const Header = () => {
 
   const handleProfileClick = () => {
     navigate(ROUTES.PROFILE);
+  };
+
+  const handleAdminClick = () => {
+    navigate(ROUTES.ADMIN_DASHBOARD);
   };
 
   const handleLogout = () => {
@@ -78,6 +82,23 @@ export const Header = () => {
             {/* User Profile / Logout */}
             {user && (
               <div className="flex items-center gap-2 sm:gap-4">
+                {/* Admin Button - Chỉ hiển thị cho admin */}
+                {userRole === 'ADMIN' && (
+                  <button
+                    onClick={handleAdminClick}
+                    className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                    </svg>
+                    <span className="hidden sm:inline">admin</span>
+                  </button>
+                )}
+
                 {/* Profile Button */}
                 <button
                   onClick={handleProfileClick}

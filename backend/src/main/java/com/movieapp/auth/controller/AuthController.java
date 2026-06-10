@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.movieapp.auth.dto.AuthResponse;
+import com.movieapp.auth.dto.ErrorResponse;
 import com.movieapp.auth.dto.LoginRequest;
 import com.movieapp.auth.dto.SignupRequest;
 import com.movieapp.auth.security.JwtTokenProvider;
@@ -59,7 +60,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
         Optional<User> userOptional = userRepository.findByUsernameOrEmail(request.getUsernameOrEmail(), request.getUsernameOrEmail());
         if (userOptional.isEmpty()) {
             throw new BadCredentialsException("Invalid username/email or password");
@@ -67,7 +68,8 @@ public class AuthController {
 
         User user = userOptional.get();
         if (user.getIsActive() != null && !user.getIsActive()) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(new ErrorResponse("Tài khoản của bạn đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên để biết thêm chi tiết."));
         }
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
