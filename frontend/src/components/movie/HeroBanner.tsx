@@ -6,7 +6,7 @@ interface HeroBannerProps {
   isLoading?: boolean;
 }
 
-export const HeroBanner = ({ movie, isLoading = false }: HeroBannerProps) => {
+export const HeroBanner = ({ movie }: HeroBannerProps) => {
   const [imageError, setImageError] = useState(false);
 
   return (

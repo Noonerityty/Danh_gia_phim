@@ -12,12 +12,16 @@ export type {
 
 export type {
   Review,
-  ReviewResponse,
+  CreateReviewRequest,
 } from './review';
 
 export type {
   User,
   UserProfile,
+  Preferences,
+  Profile,
+  UserProfileResponse,
+  UpdateProfileRequest,
 } from './user';
 
 export type {
@@ -29,7 +33,7 @@ export type {
 
 export type {
   Rating,
-  RatingResponse,
+  RatingStats,
 } from './rating';
 
 export type {
@@ -37,3 +41,16 @@ export type {
   AddToWatchlistRequest,
   IsInWatchlistResponse,
 } from './watchlist';
+
+export type {
+  FavoriteItem,
+  AddToFavoriteRequest,
+  IsFavoriteResponse,
+} from './favorite';
+
+export type {
+  AdminUser,
+  AdminReview,
+  UpdateRoleRequest,
+  AdminStats,
+} from './admin';

@@ -1,13 +1,26 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
+import { User } from 'lucide-react';
 
 export const Header = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, userRole } = useAuth();
 
   const handleWatchlistClick = () => {
     navigate(ROUTES.WATCHLIST);
+  };
+
+  const handleFavoritesClick = () => {
+    navigate(ROUTES.FAVORITES);
+  };
+
+  const handleProfileClick = () => {
+    navigate(ROUTES.PROFILE);
+  };
+
+  const handleAdminClick = () => {
+    navigate(ROUTES.ADMIN_DASHBOARD);
   };
 
   const handleLogout = () => {
@@ -51,9 +64,50 @@ export const Header = () => {
               <span className="hidden sm:inline">Watchlist</span>
             </button>
 
+            {/* Favorites Button */}
+            <button
+              onClick={handleFavoritesClick}
+              className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M9.172 15.172a4 4 0 015.656 0l2.83-2.83a6 6 0 00-8.488-8.488l2.83 2.83a4 4 0 010 5.656l-2.83 2.83zm9.9-1.414l-2.83-2.83a4 4 0 00-5.656 0l-2.83 2.83a6 6 0 008.488 8.488l-2.83-2.83a4 4 0 010-5.656z" />
+              </svg>
+              <span className="hidden sm:inline">Favorites</span>
+            </button>
+
             {/* User Profile / Logout */}
             {user && (
               <div className="flex items-center gap-2 sm:gap-4">
+                {/* Admin Button - Chỉ hiển thị cho admin */}
+                {userRole === 'ADMIN' && (
+                  <button
+                    onClick={handleAdminClick}
+                    className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                    </svg>
+                    <span className="hidden sm:inline">admin</span>
+                  </button>
+                )}
+
+                {/* Profile Button */}
+                <button
+                  onClick={handleProfileClick}
+                  className="flex items-center gap-2 px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                >
+                  <User className="w-5 h-5" />
+                  <span className="hidden sm:inline">Hồ sơ</span>
+                </button>
+
                 <span className="text-gray-300 text-sm hidden sm:inline">
                   {user.username}
                 </span>

@@ -2,11 +2,12 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ROUTES } from '@/lib/constants';
 import { LoginPage } from '@/components/auth/LoginPage';
-import { MovieSearchPage, MovieDetailPage, WatchlistPage } from '@/pages';
+import { SignUpPage } from '@/components/auth/SignUpPage';
+import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage, UserProfilePage, AdminPage, AdminUsersPage, AdminReviewsPage } from '@/pages';
+import { AdminProtectedRoute } from '@/components/admin/AdminProtectedRoute';
 
-// Placeholder pages - sẽ tạo sau
-const HomePage = () => <div className="p-8">Home Page</div>;
-const RegisterPage = () => <div className="p-8">Register Page</div>;
+// TODO: Implement HomePage component
+// const HomePage = () => <div className="p-8">Home Page</div>;
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -38,7 +39,7 @@ function AppRoutes() {
         </ProtectedRoute>
       } />
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-      <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+      <Route path={ROUTES.REGISTER} element={<SignUpPage />} />
       
       {/* Movie Routes */}
       <Route
@@ -73,6 +74,48 @@ function AppRoutes() {
           <ProtectedRoute>
             <WatchlistPage />
           </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.FAVORITES}
+        element={
+          <ProtectedRoute>
+            <FavoritesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.PROFILE}
+        element={
+          <ProtectedRoute>
+            <UserProfilePage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Admin Routes */}
+      <Route
+        path="/admin"
+        element={
+          <AdminProtectedRoute>
+            <AdminPage />
+          </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <AdminProtectedRoute>
+            <AdminUsersPage />
+          </AdminProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/reviews"
+        element={
+          <AdminProtectedRoute>
+            <AdminReviewsPage />
+          </AdminProtectedRoute>
         }
       />
     </Routes>

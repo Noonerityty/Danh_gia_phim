@@ -20,7 +20,7 @@ export const WatchlistItemCard = ({
     if (window.confirm('Bạn có chắc muốn xóa khỏi watchlist?')) {
       try {
         setIsRemoving(true);
-        await onRemove(item.movieId);
+        await onRemove(item.imdbId);
       } finally {
         setIsRemoving(false);
       }

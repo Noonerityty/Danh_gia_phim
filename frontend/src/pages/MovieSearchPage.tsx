@@ -8,7 +8,7 @@ import {
 } from '@/components/movie';
 import { Header } from '@/components/common';
 import { movieService } from '@/services/movieService';
-import { ROUTES } from '@/lib/constants';
+// Routes imported but not used for now
 import type { OmdbSearchItem } from '@/types/movie';
 
 export const MovieSearchPage = () => {

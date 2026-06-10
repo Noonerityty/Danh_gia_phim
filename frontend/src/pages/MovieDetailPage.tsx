@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Header } from '@/components/common';
 import { movieService } from '@/services/movieService';
@@ -7,7 +7,9 @@ import type { OmdbMovie } from '@/types/movie';
 import { MovieDetailCard, MovieRating, RecommendationsSection } from '@/components/movie';
 import { ReviewSection } from '@/components/review';
 import { WatchlistButton } from '@/components/watchlist';
+import { FavoritesButton } from '@/components/favorite';
 import { useWatchlist } from '@/hooks/useWatchlist';
+import { useFavorite } from '@/hooks/useFavorite';
 import { useAuth } from '@/contexts/AuthContext';
 
 export const MovieDetailPage = () => {
@@ -15,11 +17,14 @@ export const MovieDetailPage = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const { addToWatchlist, removeFromWatchlist, isInWatchlist: checkIsInWatchlist } = useWatchlist();
+  const { addToFavorites, removeFromFavorites, isFavorite: checkIsFavorite } = useFavorite();
   const [movie, setMovie] = useState<OmdbMovie | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isInWatchlist, setIsInWatchlist] = useState(false);
   const [isCheckingWatchlist, setIsCheckingWatchlist] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [isCheckingFavorite, setIsCheckingFavorite] = useState(false);
 
   const handleScrollToReviews = () => {
     const reviewsSection = document.getElementById('reviews-section');
@@ -48,6 +53,26 @@ export const MovieDetailPage = () => {
     }
   };
 
+  const handleAddToFavorites = async (movieId: string) => {
+    try {
+      await addToFavorites(movieId);
+      setIsFavorite(true);
+    } catch (err) {
+      console.error('Failed to add to favorites:', err);
+      setError('Failed to add to favorites');
+    }
+  };
+
+  const handleRemoveFromFavorites = async (movieId: string) => {
+    try {
+      await removeFromFavorites(movieId);
+      setIsFavorite(false);
+    } catch (err) {
+      console.error('Failed to remove from favorites:', err);
+      setError('Failed to remove from favorites');
+    }
+  };
+
   useEffect(() => {
     const fetchMovieDetails = async () => {
       if (!id) return;
@@ -67,6 +92,15 @@ export const MovieDetailPage = () => {
           } finally {
             setIsCheckingWatchlist(false);
           }
+
+          // Check if movie is in favorites
+          setIsCheckingFavorite(true);
+          try {
+            const isFav = await checkIsFavorite(id);
+            setIsFavorite(isFav);
+          } finally {
+            setIsCheckingFavorite(false);
+          }
         }
       } catch (err) {
         console.error('Error fetching movie:', err);
@@ -77,7 +111,7 @@ export const MovieDetailPage = () => {
     };
 
     fetchMovieDetails();
-  }, [id, isAuthenticated, checkIsInWatchlist]);
+  }, [id, isAuthenticated, checkIsInWatchlist, checkIsFavorite]);
 
   if (isLoading) {
     return (
@@ -156,15 +190,26 @@ export const MovieDetailPage = () => {
                 {/* Actions */}
                 <div className="mt-6 space-y-3">
                   {id && (
-                    <WatchlistButton
-                      imdbId={id}
-                      isInWatchlist={isInWatchlist}
-                      onAdd={handleAddToWatchlist}
-                      onRemove={handleRemoveFromWatchlist}
-                      disabled={isCheckingWatchlist}
-                      size="lg"
-                      className="w-full"
-                    />
+                    <>
+                      <WatchlistButton
+                        imdbId={id}
+                        isInWatchlist={isInWatchlist}
+                        onAdd={handleAddToWatchlist}
+                        onRemove={handleRemoveFromWatchlist}
+                        disabled={isCheckingWatchlist}
+                        size="lg"
+                        className="w-full"
+                      />
+                      <FavoritesButton
+                        movieId={id}
+                        isFavorite={isFavorite}
+                        onAdd={handleAddToFavorites}
+                        onRemove={handleRemoveFromFavorites}
+                        disabled={isCheckingFavorite}
+                        size="lg"
+                        className="w-full"
+                      />
+                    </>
                   )}
                   <button
                     onClick={handleScrollToReviews}

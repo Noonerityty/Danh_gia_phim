@@ -10,7 +10,7 @@ import com.movieapp.favorite.model.Favorite;
 
 public interface FavoriteRepository extends MongoRepository<Favorite, String> {
     List<Favorite> findByUserId(ObjectId userId);
-    Optional<Favorite> findByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
-    void deleteByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
-    long countByUserIdAndMovieId(ObjectId userId, ObjectId movieId);
+    Optional<Favorite> findByUserIdAndMovieId(ObjectId userId, String movieId);
+    void deleteByUserIdAndMovieId(ObjectId userId, String movieId);
+    long countByUserIdAndMovieId(ObjectId userId, String movieId);
 }

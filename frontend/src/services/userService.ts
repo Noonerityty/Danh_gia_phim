@@ -1,16 +1,48 @@
 import api from './api';
-import type { UserProfile } from '@/types';
+import type { UserProfileResponse, UpdateProfileRequest } from '@/types';
 
 export const userService = {
-  // Lấy profile user
-  getProfile: (userId: string) =>
-    api.get<UserProfile>(`/users/${userId}`),
+  // Lấy profile hiện tại
+  getProfile: async (): Promise<UserProfileResponse> => {
+    try {
+      const response = await api.get<UserProfileResponse>('/users/me');
+      return response.data;
+    } catch (error: any) {
+      if (error.response?.status === 401) {
+        throw {
+          response: {
+            status: 401,
+            data: { message: 'Vui lòng đăng nhập lại' },
+          },
+        };
+      }
+      throw error;
+    }
+  },
 
-  // Update profile
-  updateProfile: (userId: string, data: Partial<UserProfile>) =>
-    api.put<UserProfile>(`/users/${userId}`, data),
-
-  // Lấy thống kê user
-  getStats: (userId: string) =>
-    api.get(`/users/${userId}/stats`),
+  // Cập nhật profile
+  updateProfile: async (data: UpdateProfileRequest): Promise<UserProfileResponse> => {
+    try {
+      const response = await api.patch<UserProfileResponse>('/users/me', data);
+      return response.data;
+    } catch (error: any) {
+      if (error.response?.status === 400) {
+        throw {
+          response: {
+            status: 400,
+            data: { message: error.response.data?.message || 'Dữ liệu không hợp lệ' },
+          },
+        };
+      }
+      if (error.response?.status === 401) {
+        throw {
+          response: {
+            status: 401,
+            data: { message: 'Vui lòng đăng nhập lại' },
+          },
+        };
+      }
+      throw error;
+    }
+  },
 };
