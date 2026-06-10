@@ -19,6 +19,7 @@ public class Review {
     private int rating;
     private Instant createdAt;
     private Instant updatedAt;
+    private boolean isActive = true; // for soft delete
 
     public Review() {
     }
@@ -46,4 +47,7 @@ public class Review {
 
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+
+    public boolean getIsActive() { return isActive; }
+    public void setIsActive(boolean isActive) { this.isActive = isActive; }
 }

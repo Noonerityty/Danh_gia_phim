@@ -37,6 +37,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**", "/api/movies/omdb/**", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/reviews/movie/**").permitAll()
+                .requestMatchers("/api/user/**").authenticated()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN") //ROLE_ADMIN only
                 .requestMatchers(HttpMethod.DELETE, "/api/reviews/**").hasRole("ADMIN") //ROLE_ADMIN only
                 .requestMatchers("/api/reviews/**").authenticated() // any logged in user can create/update reviews
