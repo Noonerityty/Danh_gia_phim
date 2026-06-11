@@ -215,7 +215,7 @@ export const MovieDetailPage = () => {
                     onClick={handleScrollToReviews}
                     className="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition-colors"
                   >
-                    ⭐ Rate This Movie
+                    ⭐ Đánh giá phim này
                   </button>
                 </div>
 
