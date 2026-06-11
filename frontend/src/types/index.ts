@@ -54,3 +54,10 @@ export type {
   UpdateRoleRequest,
   AdminStats,
 } from './admin';
+
+export type {
+  AdminUser,
+  AdminReview,
+  UpdateRoleRequest,
+  AdminStats,
+} from './admin';

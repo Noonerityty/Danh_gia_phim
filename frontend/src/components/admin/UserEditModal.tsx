@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import type { AdminUser } from '@/types/admin';
+import type { AdminUser } from '@/types';
 
 interface UserEditModalProps {
   user: AdminUser;

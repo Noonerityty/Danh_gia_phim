@@ -45,7 +45,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Genre */}
       {movie.Genre && movie.Genre !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-1">Genres</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-1">Thể loại</h3>
           <div className="flex flex-wrap gap-2">
             {movie.Genre.split(',').map((genre, idx) => (
               <span key={idx} className="bg-gray-700 text-gray-300 px-3 py-1 rounded text-sm">
@@ -59,7 +59,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Plot */}
       {movie.Plot && movie.Plot !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-2">Plot</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-2">Nội dung phim</h3>
           <p className="text-gray-300 leading-relaxed">{movie.Plot}</p>
         </div>
       )}
@@ -67,7 +67,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Director */}
       {movie.Director && movie.Director !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-1">Director</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-1">Đạo diễn</h3>
           <p className="text-white">{movie.Director}</p>
         </div>
       )}
@@ -75,7 +75,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Actors */}
       {movie.Actors && movie.Actors !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-1">Actors</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-1">Diễn viên</h3>
           <p className="text-gray-300">{movie.Actors}</p>
         </div>
       )}
@@ -83,7 +83,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Writer */}
       {movie.Writer && movie.Writer !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-1">Writers</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-1">Người sáng tác</h3>
           <p className="text-gray-300">{movie.Writer}</p>
         </div>
       )}
@@ -91,7 +91,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Production */}
       {movie.Production && movie.Production !== 'N/A' && (
         <div>
-          <h3 className="text-gray-400 text-sm font-semibold mb-1">Production</h3>
+          <h3 className="text-gray-400 text-sm font-semibold mb-1">Công ty sản xuất</h3>
           <p className="text-gray-300">{movie.Production}</p>
         </div>
       )}
@@ -100,13 +100,13 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       <div className="grid grid-cols-2 gap-4 pt-2">
         {movie.Country && movie.Country !== 'N/A' && (
           <div>
-            <h3 className="text-gray-400 text-sm font-semibold mb-1">Country</h3>
+            <h3 className="text-gray-400 text-sm font-semibold mb-1">Quốc gia</h3>
             <p className="text-gray-300">{movie.Country}</p>
           </div>
         )}
         {movie.Language && movie.Language !== 'N/A' && (
           <div>
-            <h3 className="text-gray-400 text-sm font-semibold mb-1">Language</h3>
+            <h3 className="text-gray-400 text-sm font-semibold mb-1">Ngôn ngữ</h3>
             <p className="text-gray-300">{movie.Language}</p>
           </div>
         )}
@@ -115,6 +115,7 @@ export const MovieDetailCard = ({ movie }: MovieDetailCardProps) => {
       {/* Awards */}
       {movie.Awards && movie.Awards !== 'N/A' && (
         <div className="bg-yellow-500/10 border border-yellow-500/20 rounded p-3">
+          <h3 className="text-gray-400 text-sm font-semibold mb-2">Giải thưởng</h3>
           <p className="text-yellow-300 text-sm">{movie.Awards}</p>
         </div>
       )}

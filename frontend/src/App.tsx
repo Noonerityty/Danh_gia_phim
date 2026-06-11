@@ -6,8 +6,8 @@ import { SignUpPage } from '@/components/auth/SignUpPage';
 import { MovieSearchPage, MovieDetailPage, WatchlistPage, FavoritesPage, UserProfilePage, AdminPage, AdminUsersPage, AdminReviewsPage } from '@/pages';
 import { AdminProtectedRoute } from '@/components/admin/AdminProtectedRoute';
 
-// TODO: Implement HomePage component
-// const HomePage = () => <div className="p-8">Home Page</div>;
+// Placeholder pages - sẽ tạo sau
+const HomePage = () => <div className="p-8">Home Page</div>;
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -64,7 +64,7 @@ function AppRoutes() {
         path={ROUTES.MY_REVIEWS}
         element={
           <ProtectedRoute>
-            <div className="p-8">My Reviews Page</div>
+            <div className="p-8">Trang Đánh giá của tôi</div>
           </ProtectedRoute>
         }
       />

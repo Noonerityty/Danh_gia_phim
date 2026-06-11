@@ -70,7 +70,7 @@ export function LoginPage() {
                 letterSpacing: '-2px'
               }}
             >
-              IMDb
+              OMDb
             </h2>
           </div>
           <h1 className="text-2xl font-bold text-white">Đăng Nhập</h1>

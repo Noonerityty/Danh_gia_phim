@@ -21,7 +21,7 @@ export const WatchlistPage = () => {
           <div className="inline-block">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-500"></div>
           </div>
-          <p className="text-white mt-4">Loading watchlist...</p>
+          <p className="text-white mt-4">Đang tải watchlist...</p>
         </div>
       </div>
     );
@@ -50,7 +50,7 @@ export const WatchlistPage = () => {
             Quay lại
           </Link>
 
-          <h1 className="text-4xl font-bold text-white mb-2">📋 Watchlist</h1>
+          <h1 className="text-4xl font-bold text-white mb-2">Danh sách xem</h1>
           <p className="text-gray-400">
             {watchlist.length === 0 
               ? 'Watchlist của bạn trống' 

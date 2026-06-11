@@ -38,13 +38,13 @@ export const HeroBanner = ({ movie }: HeroBannerProps) => {
           </div>
 
           {/* Title */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight drop-shadow-lg">
-            Discover<br />Amazing<br />Movies
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight drop-shadow-lg whitespace-nowrap">
+            Khám phá nhiều bộ phim tuyệt vời
           </h1>
 
           {/* Subtitle */}
           <p className="text-xl text-gray-300 mb-6 max-w-lg">
-            Explore millions of movies and TV shows. Search, rate, and share your favorites.
+            Khám phá hàng triệu bộ phim và chương trình truyền hình. Tìm kiếm, đánh giá và chia sẻ những bộ phim yêu thích của bạn.
           </p>
         </div>
       </div>

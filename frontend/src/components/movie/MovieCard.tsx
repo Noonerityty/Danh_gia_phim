@@ -28,7 +28,7 @@ export const MovieCard = ({ movie, className = '' }: MovieCardProps) => {
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900 to-slate-900">
             <div className="text-center">
               <span className="text-gray-400 text-sm">📽️</span>
-              <p className="text-gray-500 text-xs mt-2">No Poster</p>
+              <p className="text-gray-500 text-xs mt-2">Không có poster</p>
             </div>
           </div>
         )}
@@ -52,11 +52,6 @@ export const MovieCard = ({ movie, className = '' }: MovieCardProps) => {
         
         <div className="mt-2 text-gray-400 text-xs">
           <p>{movie.Type}</p>
-        </div>
-
-        {/* IMDb ID for reference */}
-        <div className="mt-2 text-gray-500 text-xs">
-          ID: {movie.imdbID}
         </div>
       </div>
     </Link>

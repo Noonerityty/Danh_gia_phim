@@ -60,7 +60,7 @@ export const FavoritesPage = () => {
             Quay lại
           </Link>
 
-          <h1 className="text-4xl font-bold text-white mb-2">❤️ Danh sách yêu thích</h1>
+          <h1 className="text-4xl font-bold text-white mb-2">Danh sách yêu thích</h1>
           <p className="text-gray-400">
             {favorites.length === 0
               ? 'Danh sách yêu thích của bạn trống'

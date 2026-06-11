@@ -224,30 +224,6 @@ export const ProfileForm = ({
         <h3 className="text-lg font-semibold text-white mb-4">Tùy chọn</h3>
 
         <div className="space-y-4">
-          {/* Language */}
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
-              Ngôn ngữ
-            </label>
-            <select
-              value={formData.preferences?.language || 'vi'}
-              onChange={e =>
-                setFormData(prev => ({
-                  ...prev,
-                  preferences: {
-                    ...prev.preferences,
-                    language: e.target.value,
-                  },
-                }))
-              }
-              className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-500"
-            >
-              <option value="vi">Tiếng Việt</option>
-              <option value="en">English</option>
-              <option value="ja">日本語</option>
-            </select>
-          </div>
-
           {/* Notifications */}
           <div className="space-y-3">
             <div className="flex items-center gap-3">

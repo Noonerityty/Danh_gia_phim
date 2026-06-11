@@ -61,7 +61,7 @@ export const Header = () => {
               >
                 <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
               </svg>
-              <span className="hidden sm:inline">Watchlist</span>
+              <span className="hidden sm:inline">Danh sách xem</span>
             </button>
 
             {/* Favorites Button */}
@@ -76,7 +76,7 @@ export const Header = () => {
               >
                 <path d="M9.172 15.172a4 4 0 015.656 0l2.83-2.83a6 6 0 00-8.488-8.488l2.83 2.83a4 4 0 010 5.656l-2.83 2.83zm9.9-1.414l-2.83-2.83a4 4 0 00-5.656 0l-2.83 2.83a6 6 0 008.488 8.488l-2.83-2.83a4 4 0 010-5.656z" />
               </svg>
-              <span className="hidden sm:inline">Favorites</span>
+              <span className="hidden sm:inline">Yêu thích</span>
             </button>
 
             {/* User Profile / Logout */}
@@ -115,8 +115,8 @@ export const Header = () => {
                   onClick={handleLogout}
                   className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors duration-200"
                 >
-                  <span className="hidden sm:inline">Logout</span>
-                  <span className="sm:hidden">Exit</span>
+                  <span className="hidden sm:inline">Đăng xuất</span>
+                  <span className="sm:hidden">Thoát</span>
                 </button>
               </div>
             )}

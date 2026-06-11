@@ -1,5 +1,5 @@
 import api from './api';
-import type { AdminUser, AdminReview, UpdateRoleRequest } from '@/types/admin';
+import type { AdminUser, AdminReview, UpdateRoleRequest } from '@/types';
 
 const ADMIN_API = '/admin';
 

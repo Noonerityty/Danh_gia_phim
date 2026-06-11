@@ -231,14 +231,14 @@ export const MovieSearchPage = () => {
           {/* Trending Carousel */}
           <TrendingMoviesCarousel
             movies={trendingMovies}
-            title="Trending Action Movies"
+            title="Phim Hành động đang thịnh hành"
             isLoading={isLoadingHome}
           />
 
           {/* Popular Section */}
           <PopularMoviesSection
             movies={popularMovies}
-            title="Popular Drama Movies"
+            title="Phim Drama phổ biến"
             isLoading={isLoadingHome}
           />
         </>
