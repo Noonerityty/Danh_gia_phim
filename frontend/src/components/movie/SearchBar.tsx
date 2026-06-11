@@ -10,7 +10,7 @@ interface SearchBarProps {
 export const SearchBar = ({
   onSearch,
   isLoading = false,
-  placeholder = 'Search movies...',
+  placeholder = 'Tìm kiếm phim...',
 }: SearchBarProps) => {
   const [query, setQuery] = useState('');
 

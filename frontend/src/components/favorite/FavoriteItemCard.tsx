@@ -36,7 +36,7 @@ export const FavoriteItemCard = ({ item, onRemove, isRemoving = false }: Favorit
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-            <span className="text-gray-500">No Image</span>
+            <span className="text-gray-500">Không có ảnh</span>
           </div>
         )}
 

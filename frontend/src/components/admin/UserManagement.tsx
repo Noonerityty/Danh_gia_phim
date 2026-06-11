@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Edit2, Trash2, Plus } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/services/adminService';
-import type { AdminUser } from '@/types/admin';
+import type { AdminUser } from '@/types';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ErrorAlert } from '@/components/common/ErrorAlert';
 import { UserEditModal } from './UserEditModal';
@@ -209,6 +209,9 @@ export const UserManagement: React.FC = () => {
             <thead className="bg-gray-900 border-b border-gray-700">
               <tr>
                 <th className="px-6 py-3 text-left text-sm font-semibold text-gray-300">
+                  ID
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-300">
                   Người dùng
                 </th>
                 <th className="px-6 py-3 text-left text-sm font-semibold text-gray-300">
@@ -229,6 +232,9 @@ export const UserManagement: React.FC = () => {
               {filteredUsers.length > 0 ? (
                 filteredUsers.map((user) => (
                   <tr key={user.id} className="hover:bg-gray-700/50 transition-colors">
+                    <td className="px-6 py-4 text-sm font-mono text-gray-500 max-w-xs truncate">
+                      {user.id}
+                    </td>
                     <td className="px-6 py-4 text-sm font-medium text-white">
                       {user.username}
                     </td>
@@ -287,7 +293,7 @@ export const UserManagement: React.FC = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-gray-400">
+                  <td colSpan={6} className="px-6 py-8 text-center text-gray-400">
                     Không tìm thấy người dùng
                   </td>
                 </tr>

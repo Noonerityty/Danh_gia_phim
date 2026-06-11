@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Trash2, RotateCcw, AlertCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Search, Trash2, RotateCcw, AlertCircle } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/services/adminService';
-import type { AdminReview } from '@/types/admin';
+import type { AdminReview } from '@/types';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ErrorAlert } from '@/components/common/ErrorAlert';
 import { ConfirmModal } from '@/components/common/ConfirmModal';
@@ -30,6 +30,7 @@ export const ReviewManagement: React.FC = () => {
     isLoading,
     isError,
     error: queryError,
+    refetch,
   } = useQuery({
     queryKey: [
       'admin-reviews',

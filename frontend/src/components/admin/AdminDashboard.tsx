@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Users, MessageSquare, Check, AlertCircle } from 'lucide-react';
 import { adminService } from '@/services/adminService';
-import type { AdminUser, AdminReview } from '@/types/admin';
+import type { AdminUser, AdminReview } from '@/types';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ErrorAlert } from '@/components/common/ErrorAlert';
 

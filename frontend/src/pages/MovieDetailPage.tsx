@@ -120,7 +120,7 @@ export const MovieDetailPage = () => {
           <div className="inline-block">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-500"></div>
           </div>
-          <p className="text-white mt-4">Loading movie details...</p>
+          <p className="text-white mt-4">Đang tải chi tiết phim...</p>
         </div>
       </div>
     );
@@ -167,7 +167,7 @@ export const MovieDetailPage = () => {
             className="flex items-center gap-2 text-yellow-500 hover:text-yellow-400 mb-8 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
-            Go Back
+            Quay lại
           </button>
 
           {/* Main Content */}

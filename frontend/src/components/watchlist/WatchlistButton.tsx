@@ -84,7 +84,7 @@ export const WatchlistButton = ({
           ) : (
             <BookmarkOff className={iconClasses[size]} />
           )}
-          <span>{isInWatchlist ? 'Remove' : 'Add to Watchlist'}</span>
+          <span>{isInWatchlist ? 'Xóa' : 'Thêm vào Danh sách xem'}</span>
         </>
       )}
     </button>

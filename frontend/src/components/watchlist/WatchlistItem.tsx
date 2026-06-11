@@ -58,7 +58,7 @@ export const WatchlistItemCard = ({
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900 to-slate-900">
             <div className="text-center">
               <span className="text-gray-400 text-sm">📽️</span>
-              <p className="text-gray-500 text-xs mt-2">No Poster</p>
+              <p className="text-gray-500 text-xs mt-2">Không có poster</p>
             </div>
           </div>
         )}
@@ -74,7 +74,7 @@ export const WatchlistItemCard = ({
             className="bg-red-500 hover:bg-red-600 disabled:bg-red-700 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
-            {isRemoving ? 'Removing...' : 'Remove'}
+            {isRemoving ? 'Đang xóa...' : 'Xóa'}
           </button>
         </div>
       </Link>
@@ -92,7 +92,7 @@ export const WatchlistItemCard = ({
         {/* Date Added */}
         <div className="mt-3 flex items-center gap-2 text-gray-400 text-xs">
           <Clock className="w-3 h-3" />
-          <span>Added {formatDate(item.addedAt)}</span>
+          <span>Thêm {formatDate(item.addedAt)}</span>
         </div>
       </div>
     </div>

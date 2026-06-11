@@ -38,7 +38,7 @@ export const PopularMoviesSection = ({
             ))
           ) : (
             <div className="col-span-full py-12 text-center text-gray-400">
-              No movies available
+              Không có phim nào có sẵn
             </div>
           )}
         </div>
