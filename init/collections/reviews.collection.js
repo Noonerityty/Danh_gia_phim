@@ -7,7 +7,7 @@ db.createCollection("reviews", {
         userId:    { bsonType: "string" },
         imdbId:    { bsonType: "string" },
         content:   { bsonType: "string", minLength: 1, maxLength: 5000 },
-        rating:    { bsonType: "int", minimum: 1, maximum: 10 },
+        rating:    { bsonType: "int", minimum: 1, maximum: 5 },
         username:  { bsonType: "string" },
         createdAt: { bsonType: "date" },
         updatedAt: { bsonType: "date" },

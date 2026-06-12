@@ -2,10 +2,10 @@ db.createCollection("watchlist", {
   validator: {
     $jsonSchema: {
       bsonType: "object",
-      required: ["userId", "movieId", "addedAt"],
+      required: ["userId", "imdbId", "addedAt"],
       properties: {
         userId:     { bsonType: "objectId" },
-        movieId:    { bsonType: "objectId" },
+        imdbId:     { bsonType: "string" },
         addedAt:    { bsonType: "date" }
       }
     }
