@@ -5,12 +5,14 @@ import java.time.Instant;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Document(collection = "favorites")
 public class Favorite {
     @Id
     private String id;
     private ObjectId userId;
+    @Field("imdbId")
     private String movieId;  // IMDB ID (e.g., "tt0107362")
     private Instant addedAt;
 
